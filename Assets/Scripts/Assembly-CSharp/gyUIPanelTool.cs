@@ -85,6 +85,7 @@ public class gyUIPanelTool : gyUICellPanel
 		if (scene.GameStatus != iGameSceneBase.kGameStatus.Gameing) return;
 		CCharUser user = scene.GetUser();
 		if (user == null) return;
+		if (user.isDead || user.CurHP <= 0f) return;
 		if (user.m_bBoxUsedThisLevel) return;
 		if (user.CurHP >= user.MaxHP) return;
 		iDataCenter dataCenter = iGameApp.GetInstance().m_GameData?.GetDataCenter();
@@ -142,6 +143,8 @@ public class gyUIPanelTool : gyUICellPanel
 		if (scene.GameStatus != iGameSceneBase.kGameStatus.Gameing)
 			blocked = true;
 		else if (scene.isTutorialStage)
+			blocked = true;
+		else if (user.isDead || user.CurHP <= 0f)
 			blocked = true;
 		else if (user.m_bBoxUsedThisLevel)
 			blocked = true;
