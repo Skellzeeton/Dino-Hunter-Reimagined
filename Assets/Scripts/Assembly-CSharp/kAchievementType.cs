@@ -31,4 +31,8 @@ public class kAchievementType
 	public const int GainMaterialCount = 14;
 	
 	public const int LevelCompleted = 15;
+
+	public const int GainCrystalInStage = 16;
+
+	public const int SideCompleted = 17;
 }

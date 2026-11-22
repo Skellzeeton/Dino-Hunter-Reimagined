@@ -14,7 +14,10 @@ public class CCharMobDilophosaurus : CCharMob
 		m_AnimData.Add(new CAnimInfo(kAnimEnum.BigHurtFront, "Dilo_Head_Damage01"));
 		m_AnimData.Add(new CAnimInfo(kAnimEnum.BigHurtBehind, "Dilo_Damage_foot01"));
 		m_AnimData.Add(new CAnimInfo(kAnimEnum.Mob_Roar, "Dilo_Roar01"));
-		m_AnimData.Add(new CAnimInfo(kAnimEnum.Skill_Action_5, "Dilo_Attack00"));
+		m_AnimData.Add(new CAnimInfo(kAnimEnum.Skill_Action_1, "Dilo_Attack01"));
+		m_AnimData.Add(new CAnimInfo(kAnimEnum.Skill_Action_3, "Dilo_Attack01_left"));
+		m_AnimData.Add(new CAnimInfo(kAnimEnum.Skill_Action_4, "Dilo_Attack01_right"));
+		m_AnimData.Add(new CAnimInfo(kAnimEnum.Skill_Action_5, "Dilo_Attack01"));
 		m_AnimData.Add(new CAnimInfo(kAnimEnum.Skill_Action_6, "Dilo_Bite"));
 	}
 	public override void InitAudioData()

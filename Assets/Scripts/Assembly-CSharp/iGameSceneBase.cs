@@ -1420,7 +1420,13 @@ public class iGameSceneBase
 		int num2 = m_GameState.m_nLevelRewardGold + m_GameState.GainGoldInGame;
 		m_DataCenter.AddGold(num2);
 		CAchievementManager.GetInstance().AddAchievement(9, new object[1] { num2 });
-		m_DataCenter.AddCrystal(m_GameState.GainCrystalInGame);
+		int numCrystal = m_GameState.GainCrystalInGame;
+		m_DataCenter.AddCrystal(numCrystal);
+		if (numCrystal > 0)
+		{
+			for (int i = 0; i < numCrystal; i++)
+				CAchievementManager.GetInstance().AddAchievement(16);
+		}
 		m_GameState.m_nLstExp = m_User.EXP;
 		m_GameState.m_nLstLevel = m_User.Level;
 		m_User.AddExp(m_GameState.m_nLevelRewardExp);

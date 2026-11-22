@@ -95,6 +95,8 @@ Animation:
   - {fileID: 7400000, guid: 2e97ca2462be23344873ef49458b7678, type: 2}
   - {fileID: 7400000, guid: 3518a14da89524111bc44bec587a539e, type: 2}
   - {fileID: 7400000, guid: b7fbfe101e24ee81b8d1aa0252467e6e, type: 2}
+  - {fileID: 7400000, guid: e29d3680ad685eb44863bc72504cfffe, type: 2}
+  - {fileID: 7400000, guid: a942cc3a2faff6645ad3bda40ad12f48, type: 2}
   m_WrapMode: 0
   m_PlayAutomatically: 0
   m_AnimatePhysics: 0
@@ -470,6 +472,9 @@ MonoBehaviour:
   m_fReadyToBlackLife: 0
   m_TargetBuilding: {fileID: 0}
   m_NetAnim: 0
+  m_fHealBasePct: 0
+  m_fHealMaxPct: 0
+  m_fHealTickInterval: 1
 --- !u!1 &1146009065407156
 GameObject:
   m_ObjectHideFlags: 0

@@ -45,6 +45,8 @@
 		<ai id="50101" skill="40008,40009" skillrate="50,50" behavior="1" />
 	<!-- ��������˫���� -->
 		<ai id="50201" skill="40000" skillrate="300" behavior="3" />
+		<!-- ����˫���� -->
+		<ai id="50301" skill="40008,40009,40010" skillrate="50,50,50" behavior="1" />
 		
 	<!-- ˫����BOSS -->
 		<ai id="60101" skill="40000,40001,40002,40007" skillrate="80,80,80,80" behavior="1" />	
@@ -75,8 +77,13 @@
 				<!-- ������BOSS -->
 		<ai id="90101" skill="50000,50001,50002,1000000" skillrate="120,90,90,50" behavior="1" />	
 		<ai id="90102" skill="50000,50001,50002,50003,50004,50005,1000000" skillrate="75,75,75,75,75,75,50" behavior="1" skillpassive="20051" effectlist="1500"/>
-		<ai id="90103" skill="50000,50001,50002,50004,50005,1000000" skillrate="60,60,60,60,60,50" behavior="1" skillpassive="20052" effectlist="1500,1501"/>	
-			
+		<ai id="90103" skill="50000,50001,50002,50004,50005,1000000" skillrate="60,60,60,60,60,50" behavior="1" skillpassive="20052" effectlist="1500,1501"/>
+
+		<!-- ������BOSS -->
+		<ai id="900101" skill="50000,50010,50011,1000000" skillrate="120,90,90,50" behavior="1" />
+		<ai id="900102" skill="50000,50010,50011,50012,1000000" skillrate="75,75,75,75,50" behavior="1" skillpassive="20051" effectlist="1500"/>
+		<ai id="900103" skill="50000,50010,50011,50013,1000000" skillrate="60,60,60,60,50" behavior="1" skillpassive="20052" effectlist="1500,1501"/>
+
 	<!-- ����������BOSS -->
 		<ai id="90201" skill="" skillrate="100" behavior="3" />	
 		<!-- ����������BOSS -->
@@ -233,8 +240,11 @@
 			<!-- ����˫���� -->
 			<aimanager id="501" ai="50101" />		
 				<!-- ��������˫���� -->
-			<aimanager id="502" ai="50201" />				
-	
+			<aimanager id="502" ai="50201" />
+		    <!-- ��������˫���� -->
+		    <aimanager id="503" ai="50301" />
+
+
 				<!-- ˫����BOSS -->
 			<aimanager id="601" ai="60101">	
 			   <trigger type="2" oprate="4" value="70" ai="60102" priority="1" />
@@ -273,7 +283,13 @@
 			<!-- ��������������BOSS -->
 			<aimanager id="904" ai="90401" />
 
-			<!-- ***********************************����AImanager*************************************************************************-->		
+		<!-- ������BOSS -->
+		<aimanager id="90001" ai="900101">
+			<trigger type="2" oprate="4" value="70" ai="900102" priority="1" />
+			<trigger type="2" oprate="4" value="35" ai="900103" priority="2" />
+		</aimanager>
+
+		<!-- ***********************************����AImanager*************************************************************************-->
 		
 			<!-- ��ͨ�������� -->
 			<aimanager id="1001" ai="100101" />		

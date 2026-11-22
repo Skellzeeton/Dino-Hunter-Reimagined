@@ -254,6 +254,10 @@
 		<skill id="40011" lvl="1" type="0" action="10002" rangetype="0" rangetypevalue="5,16" skillmode="5" skillmodevalue="0.5,178,3,30,0,0,1" func="5" valuex="75" valuey="0"/>
 		<!--  Normal melee bite -->
 		<skill id="40012" lvl="1" type="0" action="10006" rangetype="0" rangetypevalue="0,2" skillmode="1" skillmodevalue="0.65" func="5" valuex="50" valuey="0"/>
+		<!-- ������ -->
+		<skill id="40013" lvl="1" type="0" action="10004" rangetype="0" rangetypevalue="5,16" skillmode="5" skillmodevalue="0.5,178,6,30,15,0,1" func="5" valuex="75" valuey="0"/>
+		<!-- ������ -->
+		<skill id="40014" lvl="1" type="0" action="10003" rangetype="0" rangetypevalue="5,16" skillmode="5" skillmodevalue="0.5,178,6,30,-15,0,1" func="5" valuex="75" valuey="0"/>
 
 
 
@@ -300,7 +304,12 @@
 		<skill id="50013" lvl="1" type="0" action="1000" rangetype="0" rangetypevalue="0,3" skillmode="1" skillmodevalue="0.5,177" func="5,4" valuex="75,0" valuey="0,0"/>
 		<!-- Chuck small rock -->
 		<skill id="50014" lvl="1" type="0" action="10001" rangetype="0" rangetypevalue="10,18" skillmode="5" skillmodevalue="0.6,177,1,40,0,45,1" func="5,4" valuex="55,1" valuey="0"/>
-
+		<!-- Chuck multiple small rock -->
+		<skill id="50015" lvl="1" type="0" action="10001" rangetype="0" rangetypevalue="10,35" skillmode="5" skillmodevalue="0.6,177,1,60,0,45,4" func="5,4,11" valuex="55,1,2" valuey="0"/>
+		<!-- Long charge -->
+		<skill id="50016" lvl="1" type="0" action="10003" rangetype="0" rangetypevalue="0,2.75" skillmode="6" skillmodevalue="33,2,0.25,1405" func="5,4" valuex="50,3" valuey="0,0"/>
+		<!-- Chuck multiple small rock -->
+		<skill id="50017" lvl="1" type="0" action="10001" rangetype="0" rangetypevalue="10,35" skillmode="5" skillmodevalue="0.6,177,1,37.5,0,45,8" func="5,4,11" valuex="55,1,2" valuey="0"/>
 
 		<!-- ***********************************���������� start by 60000************************************************************************* -->
 		<!--	����������
@@ -647,6 +656,8 @@
 		<combo id="40008" skilllist="40000,40011" coldown="4" freezetime="4" usecount='0'/>
 		<!-- Melee bite -->
 		<combo id="40009" skilllist="40012" coldown="6" freezetime="2" usecount='0'/>
+		<!-- Purple spit -->
+		<combo id="40010" skilllist="40000,40013,40011,40014" coldown="16" freezetime="4" usecount='0'/>
 
 
 		<!-- ***********************************�������������� start by 50000************************************************************************* -->
@@ -670,7 +681,16 @@
 		<combo id="50008" skilllist="50000,50012" coldown="5" freezetime="2.5" usecount='0'/>
 		<!-- elite triceratops rock yeet -->
 		<combo id="50009" skilllist="50014" coldown="44" freezetime="2.5" usecount='0'/>
-		 
+		<!-- ��ʯͷ -->
+		<combo id="50010" skilllist="50002,50015,50017" coldown="18" freezetime="2" usecount='0'/>
+		<!-- ��ײ -->
+		<combo id="50011" skilllist="50004,50016,50001" coldown="12" freezetime="1" usecount='0'/>
+		<!-- ��ײ -->
+		<combo id="50013" skilllist="50004,50016,50004,50016,50012" coldown="16" freezetime="2" usecount='0'/>
+		<!-- ��ײ -->
+		<combo id="50013" skilllist="50004,50016,50004,50016,50001,50002,50015" coldown="16" freezetime="2" usecount='0'/>
+
+
 		<!-- ��ײ���ν����ذ� 
 		<combo id="50003" skilllist="50004,50005,50007" /> 
 		-->

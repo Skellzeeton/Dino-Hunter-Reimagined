@@ -141,9 +141,9 @@ public class CCharMob : CCharBase {
 
 	protected int m_nCrystalDropAmount;
 
-	private const float HEAL_COOLDOWN_AFTER_HIT = 2.5f;
+	private const float HEAL_COOLDOWN_AFTER_HIT = 5.65f;
 
-	private const float HEAL_BUILDUP_TIME      = 25f;
+	private const float HEAL_BUILDUP_TIME      = 15f;
 
 	[NonSerialized] private float m_fHealCooldownTimer = 0f;
 

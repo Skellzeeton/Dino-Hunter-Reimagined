@@ -43,8 +43,14 @@ public class iDataCenter
 		get { return m_bFirstTimePlay; }
 	}
 
-	protected string m_sSaveVersion = "1.0.0";
-	protected string m_sGameVersion = "3.1.7a";
+	private bool IsVersionMatch(SaveData data)
+	{
+		if (data == null) return false;
+		return string.Equals(data.version, m_sSaveVersion, StringComparison.Ordinal);
+	}
+
+	protected string m_sSaveVersion = "0.1";
+	protected string m_sGameVersion = "0.5a";
 	protected SafeInteger m_nGold;
 	protected SafeInteger m_nCrystal;
 	protected List<CCrystalInBackground> m_ltCrystalInBackground;
@@ -771,7 +777,7 @@ public class iDataCenter
 					try { data = JsonUtility.FromJson<SaveData>(decrypted); }
 					catch { data = null; }
 				}
-				if (data != null && IsValidSaveData(data))
+				if (data != null && IsValidSaveData(data) && IsVersionMatch(data))
 				{
 					info.difficulty = (data.difficulty == -1) ? 1 : data.difficulty;
 					info.hunterLevel = data.hunterlvl;
@@ -1134,8 +1140,22 @@ public class iDataCenter
 	{
 		SaveData currentData;
 		SaveData backupData;
-		bool currentOk = TryLoadFromJson(GetCurrentPath(), out currentData) && IsValidSaveData(currentData);
-		bool backupOk = TryLoadFromJson(GetBackupPath(), out backupData) && IsValidSaveData(backupData);
+		bool currentParsed = TryLoadFromJson(GetCurrentPath(), out currentData) && IsValidSaveData(currentData);
+		bool backupParsed  = TryLoadFromJson(GetBackupPath(),  out backupData)  && IsValidSaveData(backupData);
+		bool currentVersionOk = currentParsed && IsVersionMatch(currentData);
+		bool backupVersionOk  = backupParsed  && IsVersionMatch(backupData);
+		if ((currentParsed || backupParsed) && !currentVersionOk && !backupVersionOk)
+		{
+			string found = currentParsed ? currentData.version
+			: backupParsed  ? backupData.version
+			: "?";
+			Debug.LogWarning($"[iDataCenter] Save version mismatch (found '{found}', expected '{m_sSaveVersion}'). Resetting slot {m_nCurrentSlot}.");
+			ResetToNewGame();
+			m_bSlotLoaded = true;
+			return true;
+		}
+		bool currentOk = currentVersionOk;
+		bool backupOk  = backupVersionOk;
 		SaveData chosenData = null;
 		if (currentOk && backupOk)
 		{
@@ -1808,6 +1828,18 @@ public class iDataCenter
 			iGameApp.PendingPopupMessage = "Save failed. Your data should be safe, though you may have lost any very recently saved data.";
 			iGameApp.GetInstance().RequestReload();
 		}
+	}
+
+	private void ResetToNewGame()
+	{
+		Clear();
+		m_bFirstTimePlay = true;
+		m_nTutorialVillageState = -1;
+		SetCharacter(1, 1, 0);
+		SetCharacter(6, 1, 0);
+		SetWeaponLevel(1, 1);
+		SetWeaponLevel(2, 1);
+		Save();
 	}
 
 	public List<int> GetLevelList()
