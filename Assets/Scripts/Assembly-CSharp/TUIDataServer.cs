@@ -459,6 +459,9 @@
 							CAchievementStep step2 = cAchievementInfo.GetStep(lparam - 1);
 							if (step2 != null)
 							{
+								bool wasFullyComplete = achiData2.IsGotReward(0)
+								&& achiData2.IsGotReward(1)
+								&& achiData2.IsGotReward(2);
 								if (step2.nRewardType == 2)
 								{
 									dataCenter6.AddCrystal(step2.nRewardNumber);
@@ -470,6 +473,19 @@
 									dataCenter6.Save();
 								}
 								achiData2.SetGotReward(lparam - 1, true);
+								bool hasThreeSteps = cAchievementInfo.GetStep(0) != null
+								&& cAchievementInfo.GetStep(1) != null
+								&& cAchievementInfo.GetStep(2) != null;
+								if (wParam != 19 && hasThreeSteps)
+								{
+									bool isFullyComplete = achiData2.IsGotReward(0)
+									&& achiData2.IsGotReward(1)
+									&& achiData2.IsGotReward(2);
+									if (!wasFullyComplete && isFullyComplete)
+									{
+										CAchievementManager.GetInstance().AddAchievement(19);
+									}
+								}
 								dataCenter6.Save();
 								flag = true;
 							}
@@ -1108,6 +1124,7 @@
 									{
 										achiData4.SetGotReward(0, true);
 										dataCenter12.AddCrystal(step4.nRewardNumber);
+										CAchievementManager.GetInstance().AddAchievement(18);
 										dataCenter12.Save();
 										iServerSaveData.GetInstance().UploadImmidately();
 										flag3 = true;
@@ -1123,6 +1140,7 @@
 										{
 											achiData4.SetGotReward(0, true);
 											dataCenter12.AddGold(gameLevelInfo2.nRewardGold * step4.nRewardNumber);
+											CAchievementManager.GetInstance().AddAchievement(18);
 											dataCenter12.Save();
 											iServerSaveData.GetInstance().UploadImmidately();
 											flag3 = true;

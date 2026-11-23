@@ -15,10 +15,6 @@ public class Popup_Achievement : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-    }
-
     public void DoCreateAchievement(TUIAchievementInfo m_info, GameObject m_go_invoke)
     {
         if (chievement_scrolllist != null)
@@ -31,7 +27,6 @@ public class Popup_Achievement : MonoBehaviour
     {
         gameObject.SetActive(true);
         transform.localPosition = new Vector3(0f, 0f, transform.localPosition.z);
-
         if (go_popup != null)
         {
             Animation anim = go_popup.GetComponent<Animation>();
@@ -46,6 +41,11 @@ public class Popup_Achievement : MonoBehaviour
     {
         transform.localPosition = new Vector3(0f, -10000f, transform.localPosition.z);
         gameObject.SetActive(false);
+    }
+
+    public void RefreshAchievement(TUIAchievementInfo m_info)
+    {
+        if (chievement_scrolllist != null) chievement_scrolllist.Refresh(m_info);
     }
 
     public void SetTakeAchievementBtn(TUIControl m_control)

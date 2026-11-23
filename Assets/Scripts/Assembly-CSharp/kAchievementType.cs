@@ -35,4 +35,8 @@ public class kAchievementType
 	public const int GainCrystalInStage = 16;
 
 	public const int SideCompleted = 17;
+
+	public const int DailyCompleted = 18;
+
+	public const int AchievementCompleted = 19;
 }

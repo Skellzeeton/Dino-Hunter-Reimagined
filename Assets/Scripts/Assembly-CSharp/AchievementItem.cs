@@ -23,6 +23,8 @@ public class AchievementItem : MonoBehaviour
 
 	private AchievementLevelType star_level;
 
+	private bool change_bg;
+
 	private void Start()
 	{
 		Transform[] componentsInChildren = base.gameObject.GetComponentsInChildren<Transform>();
@@ -40,6 +42,7 @@ public class AchievementItem : MonoBehaviour
 	public void DoCreate(TUIOneAchievementInfo m_chievement_info,  bool m_change_bg = false, GameObject m_go_invoke = null)
 	{
 		chievement_info = m_chievement_info;
+		change_bg = m_change_bg;
 		if (chievement_info == null)
 		{
 			Debug.LogWarning("no info!");
@@ -395,6 +398,12 @@ public class AchievementItem : MonoBehaviour
 			return reward_list[(int)GetAchievementLevel()];
 		}
 		return null;
+	}
+
+	public void Refresh(TUIOneAchievementInfo m_info)
+	{
+		if (m_info == null) return;
+		DoCreate(m_info, change_bg, null);
 	}
 
 	public int GetID()

@@ -149,6 +149,13 @@ public class Scene_MainMenu : MonoBehaviour
 
 	public TUIButtonClick btn_coop;
 
+	private bool achievement_list_built;
+
+	private void RequestAchievementRefresh()
+	{
+		global::EventCenter.EventCenter.Instance.Publish(this, new TUIEvent.SendEvent_SceneMainMenu(TUIEvent.SceneMainMenuEventType.TUIEvent_AcheviementInfo));
+	}
+
 	private void Awake()
 	{
 		CGameNetManager.GetInstance().connected = false;
@@ -273,7 +280,15 @@ public class Scene_MainMenu : MonoBehaviour
 		{
 			if (m_event.GetEventInfo() != null && popup_achievement != null)
 			{
-				popup_achievement.DoCreateAchievement(m_event.GetEventInfo().achievement_info, base.gameObject);
+				if (achievement_list_built)
+				{
+					popup_achievement.RefreshAchievement(m_event.GetEventInfo().achievement_info);
+				}
+				else
+				{
+					popup_achievement.DoCreateAchievement(m_event.GetEventInfo().achievement_info, base.gameObject);
+					achievement_list_built = true;
+				}
 			}
 		}
 		else if (m_event.GetEventName() == TUIEvent.SceneMainMenuEventType.TUIEvent_TakeAchievement)
@@ -292,6 +307,7 @@ public class Scene_MainMenu : MonoBehaviour
 				}
 				TakeAchievement(tUIAchievementRewardInfo, top_bar);
 				popup_achievement.AfterTakeAchievement();
+				RequestAchievementRefresh();
 			}
 		}
 		else if (m_event.GetEventName() == TUIEvent.SceneMainMenuEventType.TUIEvent_EnterInfo)
@@ -676,6 +692,7 @@ public class Scene_MainMenu : MonoBehaviour
 				}
 				TakeDailyMissionsReward(tUIAchievementRewardInfo2, top_bar);
 				popup_daily_missions.AfterTakeReward();
+				RequestAchievementRefresh();
 			}
 		}
 		else if (m_event.GetEventName() == TUIEvent.SceneMainMenuEventType.TUIEvent_HadDailyMissionsReward)
