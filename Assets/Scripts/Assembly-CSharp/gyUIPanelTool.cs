@@ -90,6 +90,7 @@ public class gyUIPanelTool : gyUICellPanel
 		if (user.CurHP >= user.MaxHP) return;
 		iDataCenter dataCenter = iGameApp.GetInstance().m_GameData?.GetDataCenter();
 		if (dataCenter == null) return;
+		if (dataCenter.Difficulty == 4) return;
 		int charID = user.ID;
 		if (dataCenter.UseBox(charID))
 		{
@@ -139,6 +140,7 @@ public class gyUIPanelTool : gyUICellPanel
 			return;
 		}
 		CCharUser user = scene.GetUser();
+		iDataCenter dataCenter = iGameApp.GetInstance().m_GameData?.GetDataCenter();
 		bool blocked = false;
 		if (scene.GameStatus != iGameSceneBase.kGameStatus.Gameing)
 			blocked = true;
@@ -150,7 +152,8 @@ public class gyUIPanelTool : gyUICellPanel
 			blocked = true;
 		else if (user.CurHP >= user.MaxHP)
 			blocked = true;
-		iDataCenter dataCenter = iGameApp.GetInstance().m_GameData?.GetDataCenter();
+		else if (dataCenter != null && dataCenter.Difficulty == 4)
+			blocked = true;
 		int count = dataCenter?.GetBoxCount(user.ID) ?? 0;
 		if (count == 0)
 		{

@@ -31,6 +31,19 @@ public class SaveSlotEntry : MonoBehaviour
             parentManager.OnDeleteSlot(slotIndex);
     }
 
+    private static string GetDifficultyName(int difficulty)
+    {
+        switch (difficulty)
+        {
+            case 4:  return "Nightmare";
+            case 3:  return "Elite";
+            case 2:  return "Hard";
+            case 1:  return "Normal";
+            case 0:  return "Easy";
+            default: return "Unknown";
+        }
+    }
+
     public void UpdateSlotInfo(iDataCenter.SaveSlotInfo info, int currentSlot = -1)
     {
         slotExists = info.exists;
@@ -38,7 +51,7 @@ public class SaveSlotEntry : MonoBehaviour
         {
             if (info.exists)
             {
-                string difficultyText = info.difficulty == 2 ? "Hard" : (info.difficulty == 1 ? "Normal" : "Easy");
+                string difficultyText = GetDifficultyName(info.difficulty);
                 string progressText = info.mapProgress.ToString("F1") + "%";
                 labelSlotInfo.Text = string.Format("Slot {0}\n{1}\nChar: {2}\nMap: {3}\nGold: {4}\nCrystals: {5}",
                         info.slotIndex + 1,

@@ -99,6 +99,8 @@ public class TUIMappingInfo
 		stash_dictionary[100008] = "yilong_putong_yizhua1";
 		stash_dictionary[100009] = "yilong_bianyi_yizhua1";
 		stash_dictionary[100010] = "sanjiaolong_gongyou_linke1";
+		stash_dictionary[100035] = "sanjiaolong_gongyou_linke2";
+		stash_dictionary[100036] = "sanjiaolong_BOSS_gongyou_linke1";
 		stash_dictionary[100011] = "sanjiaolong_putong_touke1";
 		stash_dictionary[100012] = "sanjiaolong_bianyi_touke1";
 		stash_dictionary[100013] = "sanjiaolong_BOSS_touke1";

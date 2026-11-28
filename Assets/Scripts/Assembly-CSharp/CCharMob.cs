@@ -97,6 +97,9 @@ public class CCharMob : CCharBase {
 	public float m_fFreezeTime;
 
 	[NonSerialized]
+	public float m_fFreezeElapsed = 0f;
+
+	[NonSerialized]
 	public bool m_bReadyToBlack;
 
 	[NonSerialized]
@@ -979,6 +982,7 @@ public class CCharMob : CCharBase {
 		m_bMoribund = false;
 		m_bStun = false;
 		m_bFreeze = false;
+		m_fFreezeElapsed = 0f;
 		m_bReadyToBlack = false;
 		m_bIsOffNavMesh = false;
 		m_bRecoveryActive = false;
@@ -1054,8 +1058,15 @@ public class CCharMob : CCharBase {
 		{
 			return false;
 		}
-
 		return true;
+	}
+
+	protected bool IsNightmareDifficulty()
+	{
+		if (m_GameData == null)
+			return false;
+		iDataCenter dc = m_GameData.GetDataCenter();
+		return dc != null && dc.Difficulty == 4;
 	}
 
 	//Edit the "if (ID == blank)" section to disable cooldowns for specific dinosaurs
@@ -1068,6 +1079,7 @@ public class CCharMob : CCharBase {
 		}
 		m_bFreeze = bFreeze;
 		m_fFreezeTime = fTime;
+		m_fFreezeElapsed = 0f;
 		ResetAI();
 	}
 
@@ -1383,9 +1395,9 @@ public class CCharMob : CCharBase {
 	{
 		{ 0, new DifficultyModifiers(0.95f, 0.9f, 0.85f, 0.95f) },
 		{ 1, DifficultyModifiers.Neutral },
-		{ 2, new DifficultyModifiers(1.05f, 1.10f, 1.20f, 1.05f) },
-		{ 3, new DifficultyModifiers(1.075f, 1.15f, 1.35f, 1.05f) },
-		{ 4, new DifficultyModifiers(1.1f, 1.25f, 1.5f, 1.075f) },
+		{ 2, new DifficultyModifiers(1.05f, 1.10f, 1.2f, 1.05f) },
+		{ 3, new DifficultyModifiers(1.1f, 1.15f, 1.35f, 1.05f) },
+		{ 4, new DifficultyModifiers(1.15f, 1.25f, 1.5f, 1.075f) },
 	};
 
 	public void ApplyDifficultyBuffs(iDataCenter dc) {

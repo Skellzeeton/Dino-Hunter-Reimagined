@@ -252,12 +252,21 @@ public class CCharBoss : CCharMob
 		}
 	}
 
+	public override bool AddHardiness(float fDamage, string sBoneName = "")
+	{
+		if (IsNightmareDifficulty())
+			return false;
+		return base.AddHardiness(fDamage, sBoneName);
+	}
+
 	protected bool AddHardinessValue(CBodyPart info, float fValue)
 	{
 		if (info == null)
 		{
 			return false;
 		}
+		if (IsNightmareDifficulty())
+			return false;
 		float multiplier = GetHardinessContributionMultiplier(info.nPartID);
 		float change = Mathf.Abs(fValue) * (info.m_fDmgRate / 100f) * multiplier;
 		m_bossHardinessCur += change;

@@ -1,25 +1,34 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <root>
 	<gamewave id="1000001" trigger="0" triggervalue="4" delay="4" interval="4" number="1" mobcount="12" moblevel_default="1">
-		<mob mob_id="1" mob_level="1" startpoint="0" random="1"/>
+		<mob mob_id="1" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="1000001" override="3,4" trigger="0" triggervalue="4" delay="4" interval="4" number="1" mobcount="12" moblevel_default="2">
+		<mob mob_id="1" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="1000002" trigger="0" triggervalue="60" delay="0" interval="1" number="1" cutscene_BGM="BGM_Boss01" israndom="false" mobcount="1" moblevel_default="1">
-		<mob mob_id="30000" mob_level="1" startpoint="1" random="1"/>
+		<mob mob_id="30000" startpoint="1" random="1"/>
 	</gamewave>
-	<gamewave id="1000003" trigger="0" triggervalue="60" delay="8" interval="1" number="1" israndom="false" mobcount="2" moblevel_default="1">
-		<mob mob_id="4" mob_level="1" startpoint="0" random="1"/>
+	<gamewave id="1000003" trigger="0" triggervalue="60" delay="8" interval="1" number="1" mobcount="2" moblevel_default="1">
+		<mob mob_id="4" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="1000003" override="3,4" trigger="0" triggervalue="60" delay="8" interval="1" number="1" mobcount="2" moblevel_default="2">
+		<mob mob_id="4" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="1000004" trigger="0" triggervalue="60" delay="28" interval="2" number="1" mobcount="4" moblevel_default="1">
-		<mob mob_id="7" mob_level="1" startpoint="0" random="1"/>
+		<mob mob_id="7" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="1000004" override="3,4" trigger="0" triggervalue="60" delay="28" interval="2" number="1" mobcount="4" moblevel_default="2">
+		<mob mob_id="7" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="1001001" trigger="0" triggervalue="4" delay="0" interval="4" number="1" mobcount="12" moblevel_default="2">
 		<mob mob_id="1" mob_level="2" startpoint="0" random="1"/>
 	</gamewave>
-	<gamewave id="1002001" trigger="0" triggervalue="4" delay="6" interval="3" number="1" mobcount="12" moblevel_default="1">
+	<gamewave id="1002001" trigger="0" triggervalue="4" delay="6" interval="3" number="1" mobcount="12" moblevel_default="2">
 		<mob mob_id="1" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="1002002" trigger="0" triggervalue="14" delay="5" interval="5" number="1" mobcount="24" moblevel_default="2">
-		<mob mob_id="1,7" startpoint="0" random="1"/>
+		<mob mob_id="7" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="1003001" trigger="5" triggervalue="40001,0" delay="10" interval="6" number="1" cutscene_BGM="BGM_Map05" israndom="false" mobcount="24" moblevel_default="4">
 		<mob mob_id="4" startpoint="1" random="1,1"/>
@@ -28,31 +37,61 @@
 		<mob mob_id="1,2,4" startpoint="2" random="1,1,1"/>
 	</gamewave>
 	<gamewave id="1003003" trigger="5" triggervalue="40001,0" delay="4" interval="24" number="2" israndom="false" mobcount="80" moblevel_default="3">
-		<mob mob_id="1,4,7" startpoint="0" random="1,2"/>
+		<mob mob_id="1,4,7" startpoint="0" random="1,1,1"/>
+	</gamewave>
+	<gamewave id="1003003" override="3,4" trigger="5" triggervalue="40001,0" delay="4" interval="24" number="2" israndom="false" mobcount="80" moblevel_default="5">
+		<mob mob_id="1,4,7" startpoint="0" random="1,1,1"/>
 	</gamewave>
 	<gamewave id="1004001" trigger="0" triggervalue="0" delay="0" interval="1" number="2" israndom="false" mobcount="12" moblevel_default="3">
+		<mob mob_id="1,2" startpoint="0" random="1,1"/>
+	</gamewave>
+	<gamewave id="1004001" override="3,4" trigger="0" triggervalue="0" delay="0" interval="1" number="2" israndom="false" mobcount="12" moblevel_default="4">
 		<mob mob_id="1,2" startpoint="0" random="1,1"/>
 	</gamewave>
 	<gamewave id="1004002" trigger="0" triggervalue="0" delay="8" interval="2" number="2" mobcount="10" moblevel_default="3">
 		<mob mob_id="1" startpoint="0" random="1,2,5"/>
 	</gamewave>
+	<gamewave id="1004002" override="3,4" trigger="0" triggervalue="0" delay="8" interval="2" number="2" mobcount="12" moblevel_default="4">
+		<mob mob_id="1" startpoint="0" random="1,2,5"/>
+	</gamewave>
 	<gamewave id="1004003" trigger="0" triggervalue="16" delay="0" interval="1" number="1" mobcount="2" moblevel_default="3">
 		<mob mob_id="4" startpoint="0" random="1"/>
 	</gamewave>
+	<gamewave id="1004003" override="3,4" trigger="0" triggervalue="16" delay="0" interval="1" number="1" mobcount="4" moblevel_default="5">
+		<mob mob_id="4" startpoint="0" random="1"/>
+	</gamewave>
 	<gamewave id="1005001" trigger="0" triggervalue="4" delay="0" interval="21" number="1" mobcount="12" moblevel_default="4" loop="0">
-		<mob mob_id="1,2,4,17" startpoint="0" random="1"/>
+		<mob mob_id="2,4,17" startpoint="0" random="1,1,1"/>
+	</gamewave>
+	<gamewave id="1005001" override="3,4" trigger="0" triggervalue="4" delay="0" interval="24" number="2" mobcount="12" moblevel_default="5" loop="0">
+		<mob mob_id="2,4,17" startpoint="0" random="1,1,1"/>
 	</gamewave>
 	<gamewave id="1005002" trigger="0" triggervalue="40" delay="3.3" interval="10" number="1" cutscene="forest_boss" cutscene_BGM="BGM_Boss" cutscene_ambience="Amb_Rainforest_Boss_Show" mobcount="1" moblevel_default="6">
 		<mob mob_id="13" startpoint="1" random="1"/>
 	</gamewave>
-	<gamewave id="1006001" trigger="0" triggervalue="0" delay="0" interval="1" number="2" mobcount="32" moblevel_default="5">
+	<gamewave id="1005002" override="3,4" trigger="0" triggervalue="40" delay="3.3" interval="10" number="1" cutscene="forest_boss" cutscene_BGM="BGM_Boss" cutscene_ambience="Amb_Rainforest_Boss_Show" mobcount="1" moblevel_default="7">
+		<mob mob_id="13" startpoint="1" random="1"/>
+	</gamewave>
+	<gamewave id="1006001" trigger="0" triggervalue="0" delay="0" interval="2" number="2" mobcount="32" moblevel_default="5">
 		<mob mob_id="1,2" startpoint="0" random="3,1"/>
 	</gamewave>
-	<gamewave id="1006002" trigger="0" triggervalue="31" delay="0" interval="1" number="4" mobcount="26" moblevel_default="4">
+	<gamewave id="1006001" override="3,4" trigger="0" triggervalue="0" delay="0" interval="2" number="2" mobcount="40" moblevel_default="5">
+		<mob mob_id="1,2" startpoint="0" random="3,1"/>
+	</gamewave>
+	<gamewave id="1006002" trigger="0" triggervalue="31" delay="0" interval="2" number="2" mobcount="26" moblevel_default="4">
+		<mob mob_id="1,4" startpoint="0" random="3,1"/>
+	</gamewave>
+	<gamewave id="1006002" override="3,4" trigger="0" triggervalue="31" delay="0" interval="2" number="2" mobcount="40" moblevel_default="6">
 		<mob mob_id="1,4" startpoint="0" random="3,1"/>
 	</gamewave>
 	<gamewave id="1007001" trigger="0" triggervalue="0" delay="2" interval="1" number="1" mobcount="20" moblevel_default="5">
 		<mob mob_id="17" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="1007001" override="2" trigger="0" triggervalue="0" delay="2" interval="1" number="1" mobcount="24" moblevel_default="5">
+		<mob mob_id="17" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="1007001" override="3,4" trigger="0" triggervalue="0" delay="2" interval="1" number="1" mobcount="24" moblevel_default="6">
+		<mob mob_id="18" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="1007002" trigger="0" triggervalue="36" delay="0" interval="4" number="2" mobcount="16" moblevel_default="4" loop="0">
 		<mob mob_id="1" startpoint="0" random="1,1"/>
@@ -60,32 +99,59 @@
 	<gamewave id="1007003" trigger="0" triggervalue="60" delay="0" interval="8" number="4" mobcount="24" moblevel_default="5" loop="0">
 		<mob mob_id="1,2,7" startpoint="0" random="1,1,3"/>
 	</gamewave>
+	<gamewave id="1007003" override="3,4" trigger="0" triggervalue="60" delay="0" interval="8" number="4" mobcount="24" moblevel_default="6" loop="0">
+		<mob mob_id="1,2,7" startpoint="0" random="1,1,1"/>
+	</gamewave>
 	<gamewave id="1008001" trigger="0" triggervalue="4" delay="3.5" interval="8" number="4" cutscene="shouwei01_jiaoxue" cutscene_ambience="Amb_Rainforest_Show" cutscene_BGM="BGM_Wavedefense" mobcount="20" moblevel_default="5">
 		<mob mob_id="7" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="1008002" trigger="0" triggervalue="31" delay="0" interval="6" number="4" mobcount="22" moblevel_default="3">
 		<mob mob_id="7,2" startpoint="0" random="1,1"/>
 	</gamewave>
+	<gamewave id="1008002" override="3,4" trigger="0" triggervalue="31" delay="0" interval="6" number="4" mobcount="32" moblevel_default="4">
+		<mob mob_id="7,2" startpoint="0" random="1,1"/>
+	</gamewave>
 	<gamewave id="1008003" trigger="0" triggervalue="65" delay="0" interval="8" number="7" mobcount="26" moblevel_default="4">
 		<mob mob_id="2,8,17" startpoint="0" random="1,1,1"/>
 	</gamewave>
-	<gamewave id="1009001" trigger="0" triggervalue="0" delay="0" interval="3" number="4" cutscene_BGM="BGM_Timed" mobcount="16" moblevel_default="4">
+	<gamewave id="1008003" override="3,4" trigger="0" triggervalue="65" delay="0" interval="6" number="8" mobcount="40" moblevel_default="5">
+		<mob mob_id="2,8,17" startpoint="0" random="1,1,1"/>
+	</gamewave>
+	<gamewave id="1009001" trigger="0" triggervalue="0" delay="0" interval="3" number="4" mobcount="16" moblevel_default="4">
 		<mob mob_id="1,2" startpoint="3" random="2,1"/>
+	</gamewave>
+	<gamewave id="1009001" override="4" trigger="0" triggervalue="0" delay="0" interval="1" number="1" mobcount="16" moblevel_default="6">
+		<mob mob_id="2" startpoint="3" random="2,1"/>
 	</gamewave>
 	<gamewave id="1009002" trigger="0" triggervalue="4" delay="0" interval="1" number="18" mobcount="18" moblevel_default="5">
 		<mob mob_id="1,4,8" startpoint="1" random="3,2,1"/>
 	</gamewave>
-	<gamewave id="1009003" trigger="0" triggervalue="40" delay="0" interval="4" number="12" mobcount="24" moblevel_default="5">
+	<gamewave id="1009002" override="3,4" trigger="0" triggervalue="8" delay="0" interval="8" number="9" mobcount="36" moblevel_default="6">
+		<mob mob_id="1,5,8" startpoint="1" random="3,2,1"/>
+	</gamewave>
+	<gamewave id="1009003" trigger="0" triggervalue="40" delay="0" interval="4" number="6" mobcount="24" moblevel_default="5">
+		<mob mob_id="1,4" startpoint="2" random="1,1"/>
+	</gamewave>
+	<gamewave id="1009003" override="4" trigger="0" triggervalue="40" delay="0" interval="4" number="12" mobcount="36" moblevel_default="7">
 		<mob mob_id="1,4" startpoint="2" random="1,1"/>
 	</gamewave>
 	<gamewave id="1009004" trigger="0" triggervalue="70" delay="0" interval="4" number="12" mobcount="12" moblevel_default="6">
 		<mob mob_id="8,7,17" startpoint="1" random="1,1,1"/>
 	</gamewave>
+	<gamewave id="1009004" override="3,4" trigger="0" triggervalue="70" delay="0" interval="2" number="2" mobcount="8" moblevel_default="7">
+		<mob mob_id="8" startpoint="3" random="1"/>
+	</gamewave>
 	<gamewave id="1010001" trigger="0" triggervalue="4" delay="0" interval="1" number="7" mobcount="14" moblevel_default="7">
 		<mob mob_id="1" startpoint="0" random="1"/>
 	</gamewave>
+	<gamewave id="1010001" override="4" trigger="0" triggervalue="4" delay="0" interval="1" number="7" mobcount="21" moblevel_default="8">
+		<mob mob_id="7" startpoint="0" random="1"/>
+	</gamewave>
 	<gamewave id="1010002" trigger="1" triggervalue="1010003,0,2,90102" delay="0" interval="1" number="2" mobcount="2" moblevel_default="7">
 		<mob mob_id="4" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="1010002" override="4" trigger="1" triggervalue="1010003,0,2,90102" delay="0" interval="2" number="1" mobcount="4" moblevel_default="7">
+		<mob mob_id="7" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="1010003" trigger="0" triggervalue="4" delay="5.6" interval="1" number="1" cutscene_BGM="BGM_Boss" mobcount="1" moblevel_default="8">
 		<mob mob_id="9" startpoint="1" random="1"/>
@@ -93,37 +159,70 @@
 	<gamewave id="1010003" override="0" trigger="0" triggervalue="4" delay="5.6" interval="1" number="1" cutscene_BGM="BGM_Boss" mobcount="1" moblevel_default="7">
 		<mob mob_id="9" startpoint="1" random="1"/>
 	</gamewave>
-	<gamewave id="1010003" override="2" trigger="0" triggervalue="4" delay="5.6" interval="1" number="1" cutscene_BGM="BGM_Boss" mobcount="1" moblevel_default="9">
+	<gamewave id="1010003" override="2,3" trigger="0" triggervalue="4" delay="5.6" interval="1" number="1" cutscene_BGM="BGM_Boss" mobcount="1" moblevel_default="9">
+		<mob mob_id="9" startpoint="1" random="1"/>
+	</gamewave>
+	<gamewave id="1010003" override="4" trigger="0" triggervalue="4" delay="5.6" interval="1" number="1" cutscene_BGM="BGM_Boss" mobcount="1" moblevel_default="10">
 		<mob mob_id="9" startpoint="1" random="1"/>
 	</gamewave>
 	<gamewave id="1010004" trigger="1" triggervalue="1010003,0,2,90102" delay="2" interval="28" number="1" loop="0" mobcount="2" moblevel_default="6">
 		<mob mob_id="4,8,17" startpoint="0" random="1,1,1"/>
 	</gamewave>
+	<gamewave id="1010004" override="3,4" trigger="1" triggervalue="1010003,0,2,90102" delay="2" interval="22" number="2" loop="0" mobcount="2" moblevel_default="7">
+		<mob mob_id="5,8,18" startpoint="0" random="1,1,1"/>
+	</gamewave>
+	<gamewave id="1010005" trigger="1" triggervalue="1010003,0,2,90103" delay="0" interval="1" number="2" mobcount="14" moblevel_default="6">
+		<mob mob_id="2" startpoint="0" random="1,1,1"/>
+	</gamewave>
 	<gamewave id="2001001" trigger="0" triggervalue="2" delay="0" interval="12" number="1" mobcount="8" moblevel_default="6">
 		<mob mob_id="1" startpoint="0" random="1"/>
 	</gamewave>
-	<gamewave id="2001002" trigger="0" triggervalue="22" delay="0" interval="1" number="1" mobcount="5" moblevel_default="7">
-		<mob mob_id="1" startpoint="0" random="1,2"/>
+	<gamewave id="2001001" override="3,4" trigger="0" triggervalue="2" delay="0" interval="9" number="1" mobcount="12" moblevel_default="7">
+		<mob mob_id="1" startpoint="0" random="1"/>
 	</gamewave>
-	<gamewave id="2002001" trigger="0" triggervalue="17" delay="0" interval="1" number="1" mobcount="3" moblevel_default="6">
+	<gamewave id="2001002" trigger="0" triggervalue="22" delay="0" interval="1" number="1" mobcount="5" moblevel_default="7">
+		<mob mob_id="1" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="2001002" override="4" trigger="0" triggervalue="42" delay="0" interval="6" number="1" mobcount="8" moblevel_default="7">
+		<mob mob_id="5" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="2002001" trigger="0" triggervalue="17" delay="0" interval="1" number="1" mobcount="4" moblevel_default="6">
+		<mob mob_id="2" startpoint="1" random="2,1"/>
+	</gamewave>
+	<gamewave id="2002001" override="3,4" trigger="0" triggervalue="17" delay="0" interval="2" number="1" mobcount="8" moblevel_default="9">
 		<mob mob_id="2" startpoint="1" random="2,1"/>
 	</gamewave>
 	<gamewave id="2002002" trigger="0" triggervalue="4" delay="0" interval="3" number="1" mobcount="4" moblevel_default="6">
 		<mob mob_id="1" startpoint="0" random="1,2"/>
 	</gamewave>
+	<gamewave id="2002002" override="3,4" trigger="0" triggervalue="4" delay="0" interval="6" number="1" loop="0" mobcount="4" moblevel_default="8">
+		<mob mob_id="1" startpoint="0" random="1,2"/>
+	</gamewave>
 	<gamewave id="2002003" trigger="0" triggervalue="38" delay="0" interval="15" number="2" mobcount="12" moblevel_default="6">
 		<mob mob_id="15" startpoint="1" random="1,1"/>
 	</gamewave>
+	<gamewave id="2002003" override="3,4" trigger="0" triggervalue="38" delay="0" interval="12" number="4" mobcount="12" moblevel_default="8">
+		<mob mob_id="15" startpoint="0" random="1,1"/>
+	</gamewave>
 	<gamewave id="2003001" trigger="5" triggervalue="40001,0" delay="2.6" interval="1" number="1" cutscene_BGM="BGM_Map05" israndom="false" mobcount="6" moblevel_default="5">
+		<mob mob_id="1,4" startpoint="0" random="1,1"/>
+	</gamewave>
+	<gamewave id="2003001" override="3,4" trigger="5" triggervalue="40001,0" delay="2.6" interval="3" number="1" cutscene_BGM="BGM_Map05" mobcount="12" moblevel_default="7">
 		<mob mob_id="1,4" startpoint="0" random="1,1"/>
 	</gamewave>
 	<gamewave id="2003002" trigger="5" triggervalue="40001,0" delay="7.2" interval="4" number="2" israndom="false" mobcount="8" moblevel_default="5">
 		<mob mob_id="2,15" startpoint="0" random="1,2"/>
 	</gamewave>
+	<gamewave id="2003002" override="2,3,4" trigger="5" triggervalue="40001,0" delay="7.2" interval="4" number="2" israndom="false" mobcount="8" moblevel_default="6">
+		<mob mob_id="1,2,4,5,15" startpoint="0" random="1,1,1,1,1"/>
+	</gamewave>
 	<gamewave id="2003003" trigger="5" triggervalue="40001,0" delay="31.8" interval="4" number="48" israndom="false" mobcount="24" moblevel_default="5">
 		<mob mob_id="1,4,5" startpoint="0" random="2,2,4"/>
 	</gamewave>
-	<gamewave id="2004001" trigger="0" triggervalue="4" delay="0" interval="3" number="1" mobcount="24" moblevel_default="6">
+	<gamewave id="2003003" override="4" trigger="5" triggervalue="40001,0" delay="31.8" interval="4" number="2" mobcount="24" moblevel_default="7">
+		<mob mob_id="1,5" startpoint="0" random="1,1"/>
+	</gamewave>
+	<gamewave id="2004001" trigger="0" triggervalue="4" delay="0" interval="3" number="1" mobcount="24" moblevel_default="7">
 		<mob mob_id="1,18" startpoint="0" random="2,1"/>
 	</gamewave>
 	<gamewave id="2004002" trigger="0" triggervalue="32" delay="0" interval="3" number="1" mobcount="12" moblevel_default="8">
@@ -132,41 +231,83 @@
 	<gamewave id="2004002" override="0" trigger="0" triggervalue="32" delay="0" interval="3" number="1" mobcount="12" moblevel_default="8">
 		<mob mob_id="7" startpoint="0" random="2"/>
 	</gamewave>
-	<gamewave id="2005001" trigger="0" triggervalue="6" delay="0" interval="1" number="1" mobcount="3" moblevel_default="5">
+	<gamewave id="2004002" override="3,4" trigger="0" triggervalue="32" delay="0" interval="3" number="1" mobcount="16" moblevel_default="9">
+		<mob mob_id="8" startpoint="0" random="2"/>
+	</gamewave>
+	<gamewave id="2005001" trigger="0" triggervalue="6" delay="0" interval="1" number="1" mobcount="3" moblevel_default="7">
 		<mob mob_id="2" startpoint="0" random="1,1"/>
 	</gamewave>
-	<gamewave id="2005002" trigger="1" triggervalue="2005005,0,2,900102" delay="0" interval="1" number="1" mobcount="4" moblevel_default="4">
+	<gamewave id="2005001" override="4" trigger="0" triggervalue="6" delay="0" interval="4" number="2" mobcount="8" moblevel_default="7">
+		<mob mob_id="7" startpoint="0" random="1,1"/>
+	</gamewave>
+	<gamewave id="2005002" trigger="1" triggervalue="2005005,0,2,900102" delay="0" interval="1" number="1" mobcount="4" moblevel_default="5">
 		<mob mob_id="50000" startpoint="0" random="1"/>
 	</gamewave>
-	<gamewave id="2005003" trigger="1" triggervalue="2005005,0,2,900103" delay="0" interval="1" number="1" mobcount="2" moblevel_default="5">
+	<gamewave id="2005002" trigger="1" override="4" triggervalue="2005005,0,2,900102" delay="0" interval="2" number="1" mobcount="8" moblevel_default="7">
 		<mob mob_id="50000" startpoint="0" random="1"/>
 	</gamewave>
-	<gamewave id="2005004" trigger="1" triggervalue="2005005,0,1,0" delay="0" interval="1" number="1" mobcount="2" moblevel_default="6">
+	<gamewave id="2005003" trigger="1" triggervalue="2005005,0,2,900103" delay="0" interval="2" number="1" mobcount="2" moblevel_default="6">
 		<mob mob_id="50000" startpoint="0" random="1"/>
 	</gamewave>
-	<gamewave id="2005005" trigger="0" triggervalue="16" delay="0" interval="1" number="1" cutscene_BGM="BGM_Miniboss" mobcount="1" moblevel_default="1">
+	<gamewave id="2005003" override="4" trigger="1" triggervalue="2005005,0,2,900103" delay="0" interval="6" number="1" mobcount="6" moblevel_default="8">
+		<mob mob_id="50000" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="2005004" trigger="1" triggervalue="2005005,0,1,0" delay="0" interval="1" number="1" mobcount="2" moblevel_default="7">
+		<mob mob_id="50000" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="2005004" override="4" trigger="1" triggervalue="2005005,0,1,0" delay="0" interval="12" number="1" mobcount="2" moblevel_default="9">
+		<mob mob_id="50000" startpoint="1" random="1"/>
+	</gamewave>
+	<gamewave id="2005005" trigger="0" triggervalue="16" delay="0" interval="4" number="1" mobcount="2" moblevel_default="1">
+		<mob mob_id="90000" startpoint="2" random="1"/>
+	</gamewave>
+	<gamewave id="2005005" override="4" trigger="4" triggervalue="2005001,1" delay="0" interval="1" number="1" cutscene_BGM="BGM_Boss" mobcount="1" moblevel_default="1">
 		<mob mob_id="90000" startpoint="2" random="1"/>
 	</gamewave>
 	<gamewave id="2005006" trigger="1" triggervalue="2005005,0,2,900103" delay="0" interval="1" number="1" mobcount="2" moblevel_default="6">
-		<mob mob_id="1,8" startpoint="0" random="1"/>
+		<mob mob_id="8" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="2005006" override="0" trigger="1" triggervalue="2005005,0,2,900103" delay="0" interval="1" number="1" mobcount="2" moblevel_default="6">
+		<mob mob_id="7" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="2005006" override="4" trigger="1" triggervalue="2005005,0,2,900103" delay="0" interval="4" number="1" mobcount="16" moblevel_default="8">
+		<mob mob_id="8" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="2005007" trigger="1" triggervalue="2005005,0,1,0" delay="0" interval="1" number="1" mobcount="1" moblevel_default="1">
+		<mob mob_id="90000" startpoint="1" random="1"/>
+	</gamewave>
+	<gamewave id="2005007" override="4" trigger="1" triggervalue="2005005,0,1,0" delay="0" interval="8" number="1" mobcount="2" moblevel_default="1">
 		<mob mob_id="90000" startpoint="1" random="1"/>
 	</gamewave>
 	<gamewave id="2006001" trigger="0" triggervalue="4" delay="0" interval="8" number="3" cutscene_BGM="BGM_Wavedefense" mobcount="15" moblevel_default="5">
 		<mob mob_id="1,15" startpoint="0" random="1,1"/>
 	</gamewave>
+	<gamewave id="2006001" override="3,4" trigger="0" triggervalue="4" delay="0" interval="8" number="3" cutscene_BGM="BGM_Wavedefense" mobcount="15" moblevel_default="7">
+		<mob mob_id="1,15" startpoint="0" random="1,1"/>
+	</gamewave>
 	<gamewave id="2006002" trigger="0" triggervalue="42" delay="0" interval="6" number="3" mobcount="9" moblevel_default="6">
+		<mob mob_id="4,15" startpoint="0" random="1,1"/>
+	</gamewave>
+	<gamewave id="2006002" override="3,4" trigger="0" triggervalue="42" delay="0" interval="6" number="3" mobcount="9" moblevel_default="8">
 		<mob mob_id="4,15" startpoint="0" random="1,1"/>
 	</gamewave>
 	<gamewave id="2006003" trigger="0" triggervalue="74" delay="0" interval="9" number="4" mobcount="12" moblevel_default="7">
 		<mob mob_id="15,1" startpoint="0" random="1,1"/>
 	</gamewave>
+	<gamewave id="2006003" override="3,4" trigger="0" triggervalue="74" delay="0" interval="7" number="6" mobcount="24" moblevel_default="8">
+		<mob mob_id="15,1" startpoint="0" random="1,1"/>
+	</gamewave>
 	<gamewave id="2007001" trigger="0" triggervalue="4" delay="0" interval="1" number="1" mobcount="8" moblevel_default="7">
+		<mob mob_id="4,17" startpoint="0" random="1,1"/>
+	</gamewave>
+	<gamewave id="2007001" override="3,4" trigger="0" triggervalue="4" delay="0" interval="8" number="1" loop="0" mobcount="8" moblevel_default="8">
 		<mob mob_id="4,17" startpoint="0" random="1,1"/>
 	</gamewave>
 	<gamewave id="2007002" trigger="0" triggervalue="28" delay="0" interval="3" number="1" mobcount="16" moblevel_default="6">
 		<mob mob_id="1,18" startpoint="0" random="1,1"/>
+	</gamewave>
+	<gamewave id="2007002" override="0" trigger="0" triggervalue="28" delay="0" interval="16" number="1" loop="0" mobcount="16" moblevel_default="8">
+		<mob mob_id="2,18" startpoint="0" random="1,1"/>
 	</gamewave>
 	<gamewave id="2007003" trigger="0" triggervalue="60" delay="4" interval="2" number="1" mobcount="32" moblevel_default="8">
 		<mob mob_id="1,7" startpoint="0" random="1,1"/>
@@ -174,14 +315,23 @@
 	<gamewave id="2008001" trigger="0" triggervalue="12" delay="0" interval="1" number="1" cutscene_BGM="BGM_Map05" mobcount="4" moblevel_default="6">
 		<mob mob_id="1,2" startpoint="0" random="1,1"/>
 	</gamewave>
+	<gamewave id="2008001" override="3,4" trigger="0" triggervalue="12" delay="0" interval="4" number="1" cutscene_BGM="BGM_Map05" mobcount="8" moblevel_default="7">
+		<mob mob_id="1,2" startpoint="0" random="1,1"/>
+	</gamewave>
 	<gamewave id="2008002" trigger="5" triggervalue="40001,0" delay="0" interval="1" number="1" mobcount="2" moblevel_default="6">
 		<mob mob_id="15" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="2008002" override="4" trigger="5" triggervalue="40001,0" delay="0" interval="8" number="1" mobcount="8" moblevel_default="6">
+		<mob mob_id="16" startpoint="1" random="1"/>
 	</gamewave>
 	<gamewave id="2009001" trigger="0" triggervalue="4" delay="0" interval="1" number="1" mobcount="3" moblevel_default="7">
 		<mob mob_id="2" startpoint="0" random="1,2"/>
 	</gamewave>
 	<gamewave id="2009002" trigger="0" triggervalue="10" delay="0" interval="2" number="1" mobcount="16" moblevel_default="8">
 		<mob mob_id="1" startpoint="0" random="2,1"/>
+	</gamewave>
+	<gamewave id="2009002" override="3,4" trigger="0" triggervalue="10" delay="0" interval="4" number="1" mobcount="8" moblevel_default="8">
+		<mob mob_id="50000" startpoint="0" random="2,1"/>
 	</gamewave>
 	<gamewave id="2009003" trigger="0" triggervalue="34" delay="0" interval="2" number="1" mobcount="6" moblevel_default="9">
 		<mob mob_id="8" startpoint="2" random="1,1"/>
@@ -192,13 +342,13 @@
 	<gamewave id="2009004" trigger="0" triggervalue="48" delay="0" interval="2" number="2" mobcount="4" moblevel_default="8">
 		<mob mob_id="17" startpoint="0" random="1"/>
 	</gamewave>
-	<gamewave id="2009004" override="2" trigger="0" triggervalue="48" delay="0" interval="2" number="2" mobcount="4" moblevel_default="8">
+	<gamewave id="2009004" override="2,3,4" trigger="0" triggervalue="48" delay="0" interval="2" number="2" mobcount="4" moblevel_default="8">
 		<mob mob_id="18" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="2010001" trigger="0" triggervalue="4" delay="0" interval="1" number="1" mobcount="4" moblevel_default="7">
 		<mob mob_id="1" startpoint="0" random="1"/>
 	</gamewave>
-	<gamewave id="2010002" trigger="0" triggervalue="225" delay="0" interval="1" number="2" mobcount="4" moblevel_default="7">
+	<gamewave id="2010002" trigger="1" triggervalue="2010008,0,2,60102" delay="0" interval="1" number="2" mobcount="4" moblevel_default="7">
 		<mob mob_id="8" startpoint="0" random="1,1"/>
 	</gamewave>
 	<gamewave id="2010003" trigger="0" triggervalue="40" delay="6" interval="10" number="1" cutscene="yanjiang_cave_boss" cutscene_BGM="BGM_Boss" cutscene_ambience="Amb_Volcano_Boss_Show" mobcount="1" moblevel_default="10">
@@ -210,8 +360,17 @@
 	<gamewave id="2010003" override="2" trigger="0" triggervalue="40" delay="6" interval="10" number="1" cutscene="yanjiang_cave_boss" cutscene_BGM="BGM_Boss" cutscene_ambience="Amb_Volcano_Boss_Show" mobcount="1" moblevel_default="11">
 		<mob mob_id="60000" startpoint="2" random="1"/>
 	</gamewave>
+	<gamewave id="2010003" override="3,4" trigger="0" triggervalue="40" delay="6" interval="10" number="1" cutscene="yanjiang_cave_boss" cutscene_BGM="BGM_Boss" cutscene_ambience="Amb_Volcano_Boss_Show" mobcount="1" moblevel_default="12">
+		<mob mob_id="60000" startpoint="2" random="1"/>
+	</gamewave>
 	<gamewave id="2010004" trigger="0" triggervalue="10" delay="0" interval="15" number="2" mobcount="2" moblevel_default="6">
-		<mob mob_id="1,4" startpoint="0" random="1,1"/>
+		<mob mob_id="4" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="2010004" override="3" trigger="0" triggervalue="10" delay="0" interval="15" number="2" mobcount="2" moblevel_default="8">
+		<mob mob_id="5" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="2010004" override="4" trigger="0" triggervalue="10" delay="0" interval="8" number="2" mobcount="4" moblevel_default="8">
+		<mob mob_id="50000" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="2010005" trigger="1" triggervalue="2010003,0,2,60102" delay="8" interval="1" number="2" mobcount="2" moblevel_default="6">
 		<mob mob_id="18" startpoint="0" random="1"/>
@@ -231,8 +390,23 @@
 	<gamewave id="2010008" override="2" trigger="1" triggervalue="2010003,0,2,60103" delay="8" interval="1" number="1" mobcount="1" moblevel_default="13">
 		<mob mob_id="60000" startpoint="1" random="1"/>
 	</gamewave>
+	<gamewave id="2010008" override="3,4" trigger="1" triggervalue="2010003,0,2,60103" delay="8" interval="1" number="1" mobcount="1" moblevel_default="14">
+		<mob mob_id="60000" startpoint="1" random="1"/>
+	</gamewave>
 	<gamewave id="2010009" trigger="1" triggervalue="2010008,0,2,60103" delay="4" interval="1" number="1" mobcount="6" moblevel_default="7">
-		<mob mob_id="4,1" startpoint="0" random="1"/>
+		<mob mob_id="4" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="2010009" override="4" trigger="1" triggervalue="2010008,0,2,60103" delay="4" interval="4" number="2" mobcount="8" moblevel_default="9">
+		<mob mob_id="50000" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="2010010" override="4" trigger="1" triggervalue="2010008,0,2,60103" delay="16" interval="1" number="1" mobcount="1" moblevel_default="15">
+		<mob mob_id="60000" startpoint="3" random="1"/>
+	</gamewave>
+	<gamewave id="2010011" override="4" trigger="1" triggervalue="2010010,0,2,60102" delay="0" interval="24" number="1" mobcount="2" moblevel_default="10">
+		<mob mob_id="24" startpoint="2" random="1"/>
+	</gamewave>
+	<gamewave id="2010012" override="4" trigger="1" triggervalue="2010010,0,2,60103" delay="10" interval="1" number="1" mobcount="1" moblevel_default="1">
+		<mob mob_id="900000" startpoint="2" random="1"/>
 	</gamewave>
 	<gamewave id="3001001" trigger="0" triggervalue="0" delay="0" interval="10" number="1" mobcount="12" moblevel_default="18">
 		<mob mob_id="10" startpoint="0" random="1"/>
@@ -312,6 +486,9 @@
 	<gamewave id="3008003" trigger="0" triggervalue="96" delay="0" interval="8" number="2" mobcount="10" moblevel_default="19">
 		<mob mob_id="17,18" startpoint="0" random="1,1"/>
 	</gamewave>
+	<gamewave id="3008003" override="3,4" trigger="0" triggervalue="96" delay="0" interval="8" number="2" mobcount="20" moblevel_default="20">
+		<mob mob_id="11,18" startpoint="0" random="1,1"/>
+	</gamewave>
 	<gamewave id="3009001" trigger="0" triggervalue="0" delay="0" interval="6" number="1" mobcount="5" moblevel_default="19">
 		<mob mob_id="10,17" startpoint="0" random="2,1"/>
 	</gamewave>
@@ -327,7 +504,13 @@
 	<gamewave id="3010001" trigger="0" triggervalue="4" delay="0" interval="8" number="1" loop="0" mobcount="3" moblevel_default="20">
 		<mob mob_id="10" startpoint="0" random="1"/>
 	</gamewave>
+	<gamewave id="3010001" override="3,4" trigger="0" triggervalue="4" delay="0" interval="9" number="1" loop="0" mobcount="3" moblevel_default="20">
+		<mob mob_id="11" startpoint="0" random="1"/>
+	</gamewave>
 	<gamewave id="3010002" trigger="1" triggervalue="3010004,0,2,120102" delay="0" interval="8" number="1" mobcount="2" moblevel_default="20">
+		<mob mob_id="17,10" startpoint="0" random="1,1"/>
+	</gamewave>
+	<gamewave id="3010002" override="4" trigger="1" triggervalue="3010004,0,2,120102" delay="0" interval="16" number="1" loop="0" mobcount="2" moblevel_default="20">
 		<mob mob_id="17,10" startpoint="0" random="1,1"/>
 	</gamewave>
 	<gamewave id="3010003" trigger="0" triggervalue="40" delay="0" interval="15" number="1" mobcount="3" moblevel_default="20">
@@ -336,17 +519,38 @@
 	<gamewave id="3010004" trigger="0" triggervalue="40" delay="4" interval="10" number="1" cutscene="shangu_boss" cutscene_BGM="BGM_Boss" cutscene_ambience="Amb_Windvalley_Boss_Show" mobcount="1" moblevel_default="17">
 		<mob mob_id="12" startpoint="1" random="1"/>
 	</gamewave>
+	<gamewave id="3010004" override="3" trigger="0" triggervalue="40" delay="4" interval="10" number="1" cutscene="shangu_boss" cutscene_BGM="BGM_Boss" cutscene_ambience="Amb_Windvalley_Boss_Show" mobcount="1" moblevel_default="19">
+		<mob mob_id="12" startpoint="1" random="1"/>
+	</gamewave>
+	<gamewave id="3010004" override="4" trigger="0" triggervalue="40" delay="4" interval="10" number="1" cutscene="shangu_boss" cutscene_BGM="BGM_Boss" cutscene_ambience="Amb_Windvalley_Boss_Show" mobcount="1" moblevel_default="20">
+		<mob mob_id="12" startpoint="1" random="1"/>
+	</gamewave>
 	<gamewave id="3010005" trigger="1" triggervalue="3010004,0,2,120103" delay="0" interval="8" number="1" mobcount="3" moblevel_default="20" loop="0">
 		<mob mob_id="18,11" startpoint="0" random="1,1"/>
 	</gamewave>
 	<gamewave id="4001001" trigger="0" triggervalue="20" delay="0" interval="10" number="1" mobcount="8" moblevel_default="19">
 		<mob mob_id="1" startpoint="0" random="1"/>
 	</gamewave>
+	<gamewave id="4001001" override="2,3,4" trigger="0" triggervalue="32" delay="0" interval="8" number="1" mobcount="8" moblevel_default="19">
+		<mob mob_id="2" startpoint="0" random="1"/>
+	</gamewave>
 	<gamewave id="4001002" trigger="0" triggervalue="8" delay="0" interval="14" number="1" mobcount="8" moblevel_default="19">
 		<mob mob_id="16,1" startpoint="0" random="1,1"/>
 	</gamewave>
+	<gamewave id="4001002" override="3" trigger="0" triggervalue="8" delay="0" interval="12" number="1" mobcount="8" moblevel_default="19">
+		<mob mob_id="16" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="4001002" override="4" trigger="0" triggervalue="4" delay="0" interval="12" number="1" mobcount="8" moblevel_default="19">
+		<mob mob_id="16" startpoint="0" random="1"/>
+	</gamewave>
 	<gamewave id="4001003" trigger="0" triggervalue="0" delay="0" interval="12" number="1" mobcount="10" moblevel_default="19">
 		<mob mob_id="4" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="4001003" override="3" trigger="0" triggervalue="0" delay="0" interval="12" number="1" mobcount="10" moblevel_default="20">
+		<mob mob_id="50000" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="4001003" override="4" trigger="0" triggervalue="78" delay="0" interval="8" number="1" mobcount="4" moblevel_default="20">
+		<mob mob_id="50000" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="4002001" trigger="0" triggervalue="4" delay="0" interval="12" number="1" mobcount="10" moblevel_default="19">
 		<mob mob_id="7,4" startpoint="0" random="2,1"/>
@@ -399,7 +603,13 @@
 	<gamewave id="4005004" trigger="0" triggervalue="40" delay="0" interval="1" number="1" cutscene_BGM="BGM_Boss" mobcount="1" moblevel_default="19">
 		<mob mob_id="3" startpoint="1" random="1"/>
 	</gamewave>
+	<gamewave id="4005004" override="3,4" trigger="0" triggervalue="40" delay="0" interval="1" number="1" cutscene_BGM="BGM_Boss" mobcount="1" moblevel_default="21">
+		<mob mob_id="3" startpoint="1" random="1"/>
+	</gamewave>
 	<gamewave id="4005005" trigger="1" triggervalue="4005004,0,2,30102" delay="0" interval="8" number="1" mobcount="4" moblevel_default="19">
+		<mob mob_id="8" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="4005005" override="3,4" trigger="1" triggervalue="4005004,0,2,30102" delay="0" interval="14" number="1" loop="0" mobcount="4" moblevel_default="19">
 		<mob mob_id="8" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="4005006" trigger="1" triggervalue="4005004,0,2,30102" delay="0" interval="20" number="1" loop="0" mobcount="4" moblevel_default="18">
@@ -444,6 +654,9 @@
 	<gamewave id="4008004" trigger="0" triggervalue="86" delay="0" interval="10" number="1" mobcount="3" moblevel_default="20">
 		<mob mob_id="16,7" startpoint="0" random="1,1"/>
 	</gamewave>
+	<gamewave id="4008004" override="3,4" trigger="0" triggervalue="86" delay="0" interval="10" number="1" mobcount="4" moblevel_default="21">
+		<mob mob_id="16" startpoint="0" random="1"/>
+	</gamewave>
 	<gamewave id="4009001" trigger="0" triggervalue="4" delay="0" interval="8" number="1" mobcount="12" moblevel_default="20">
 		<mob mob_id="1,4" startpoint="0" random="2,1"/>
 	</gamewave>
@@ -456,34 +669,61 @@
 	<gamewave id="4009004" trigger="0" triggervalue="72" delay="0" interval="12" number="1" mobcount="2" moblevel_default="18">
 		<mob mob_id="24" startpoint="0" random="1"/>
 	</gamewave>
+	<gamewave id="4009004" override="4" trigger="0" triggervalue="72" delay="0" interval="16" number="1" mobcount="4" moblevel_default="18">
+		<mob mob_id="24" startpoint="0" random="1"/>
+	</gamewave>
 	<gamewave id="4010001" trigger="0" triggervalue="4" delay="0" interval="10" number="1" mobcount="4" moblevel_default="20">
+		<mob mob_id="2" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="4010001" override="3,4" loop="0" trigger="0" triggervalue="4" delay="0" interval="16" number="1" mobcount="4" moblevel_default="20">
 		<mob mob_id="2" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="4010002" trigger="0" triggervalue="32" delay="0" interval="10" number="1" mobcount="2" moblevel_default="20">
 		<mob mob_id="7" startpoint="0" random="1"/>
 	</gamewave>
+	<gamewave id="4010002" override="4" trigger="0" triggervalue="40" delay="0" interval="32" number="1" loop="0" mobcount="2" moblevel_default="20">
+		<mob mob_id="7" startpoint="0" random="1"/>
+	</gamewave>
 	<gamewave id="4010003" trigger="0" triggervalue="30" delay="0" interval="1" number="1" cutscene_BGM="BGM_Boss" mobcount="1" moblevel_default="21">
 		<mob mob_id="14" startpoint="1" random="1"/>
 	</gamewave>
-	<gamewave id="4010004" trigger="1" triggervalue="4010003,0,2,30102" delay="0" interval="15" number="1" loop="0" mobcount="2" moblevel_default="20">
+	<gamewave id="4010003" override="3,4" trigger="0" triggervalue="40" delay="0" interval="1" number="1" cutscene_BGM="BGM_Boss" mobcount="1" moblevel_default="23">
+		<mob mob_id="14" startpoint="1" random="1"/>
+	</gamewave>
+	<gamewave id="4010004" trigger="1" triggervalue="4010003,0,2,140102" delay="0" interval="15" number="1" loop="0" mobcount="2" moblevel_default="20">
 		<mob mob_id="8" startpoint="0" random="1"/>
 	</gamewave>
-	<gamewave id="4010005" trigger="1" triggervalue="4010003,0,2,30103" delay="0" interval="40" number="1" mobcount="4" moblevel_default="20">
+	<gamewave id="4010005" trigger="1" triggervalue="4010003,0,2,140103" delay="0" interval="12" number="1" mobcount="4" moblevel_default="20">
 		<mob mob_id="7,5,15" startpoint="0" random="1,1,1"/>
 	</gamewave>
-	<gamewave id="5001001" trigger="0" triggervalue="4" delay="0" interval="8" number="1" mobcount="6" moblevel_default="19">
+	<gamewave id="4010005" override="4" trigger="1" triggervalue="4010003,0,2,140103" delay="0" interval="12" number="1" mobcount="2" moblevel_default="21">
+		<mob mob_id="25" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="5001001" trigger="0" triggervalue="4" delay="0" interval="6" number="1" mobcount="12" moblevel_default="19">
 		<mob mob_id="2,8" startpoint="0" random="1,1"/>
 	</gamewave>
-	<gamewave id="5001002" trigger="0" triggervalue="50" delay="0" interval="10" number="2" mobcount="16" moblevel_default="19">
-		<mob mob_id="7,8,17" startpoint="0" random="1,1,1"/>
+	<gamewave id="5001002" trigger="0" triggervalue="50" delay="0" interval="6" number="2" mobcount="4" moblevel_default="19">
+		<mob mob_id="8,17" startpoint="0" random="1,1"/>
+	</gamewave>
+	<gamewave id="5001003" trigger="0" triggervalue="67" delay="0" interval="10" number="2" mobcount="8" moblevel_default="20">
+		<mob mob_id="15" startpoint="1" random="1"/>
+	</gamewave>
+	<gamewave id="5001004" trigger="0" triggervalue="100" delay="0" interval="12" number="1" mobcount="4" moblevel_default="20">
+		<mob mob_id="50000" startpoint="1" random="1"/>
 	</gamewave>
 	<gamewave id="5002001" trigger="0" triggervalue="4" delay="0" interval="10" number="2" mobcount="8" moblevel_default="20">
 		<mob mob_id="2,17" startpoint="0" random="2,1"/>
 	</gamewave>
-	<gamewave id="5002002" trigger="0" triggervalue="40" delay="0" interval="10" number="2" mobcount="8" moblevel_default="20">
+	<gamewave id="5002001" override="3,4" trigger="0" triggervalue="4" delay="0" interval="12" number="2" loop="0" mobcount="8" moblevel_default="20">
+		<mob mob_id="2" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="5002002" trigger="0" triggervalue="30" delay="0" interval="10" number="2" mobcount="8" moblevel_default="20">
 		<mob mob_id="7,17" startpoint="0" random="1,2"/>
 	</gamewave>
-	<gamewave id="5002003" trigger="0" triggervalue="75" delay="0" interval="10" number="2" mobcount="8" moblevel_default="20">
+	<gamewave id="5002002" override="4" trigger="0" triggervalue="30" delay="0" interval="10" number="2" loop="0" mobcount="8" moblevel_default="20">
+		<mob mob_id="8,18" startpoint="0" random="1,2"/>
+	</gamewave>
+	<gamewave id="5002003" trigger="0" triggervalue="65" delay="0" interval="10" number="2" mobcount="8" moblevel_default="20">
 		<mob mob_id="17" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="5003001" trigger="0" triggervalue="4" delay="0" interval="8" number="1" mobcount="8" moblevel_default="21">
@@ -504,16 +744,16 @@
 	<gamewave id="5003005" override="4" trigger="0" triggervalue="105" delay="0" interval="11" number="1" mobcount="4" moblevel_default="21">
 		<mob mob_id="24" startpoint="2" random="1"/>
 	</gamewave>
-	<gamewave id="5004001" trigger="0" triggervalue="0" delay="0" interval="10" number="2" mobcount="6" moblevel_default="18">
+	<gamewave id="5004001" trigger="0" triggervalue="0" delay="0" interval="6" number="1" mobcount="6" moblevel_default="18">
 		<mob mob_id="15,4" startpoint="0" random="1,1"/>
 	</gamewave>
-	<gamewave id="5004002" trigger="0" triggervalue="30" delay="0" interval="10" number="2" mobcount="6" moblevel_default="18">
+	<gamewave id="5004002" trigger="0" triggervalue="30" delay="0" interval="10" number="2" mobcount="12" moblevel_default="18">
 		<mob mob_id="2,4,5" startpoint="0" random="1,1,1"/>
 	</gamewave>
-	<gamewave id="5004003" trigger="0" triggervalue="60" delay="0" interval="10" number="2" mobcount="8" moblevel_default="18">
+	<gamewave id="5004003" trigger="0" triggervalue="60" delay="0" interval="10" number="2" mobcount="12" moblevel_default="18">
 		<mob mob_id="5,17" startpoint="0" random="1,1"/>
 	</gamewave>
-	<gamewave id="5004004" trigger="0" triggervalue="100" delay="0" interval="8" number="2" mobcount="6" moblevel_default="18">
+	<gamewave id="5004004" trigger="0" triggervalue="100" delay="0" interval="8" number="2" mobcount="12" moblevel_default="18">
 		<mob mob_id="4,5,17" startpoint="0" random="1,1,1"/>
 	</gamewave>
 	<gamewave id="5005001" trigger="0" triggervalue="4" delay="0" interval="5" number="1" mobcount="50" moblevel_default="21">
@@ -528,13 +768,19 @@
 	<gamewave id="5005004" trigger="0" triggervalue="105" delay="0" interval="10" number="2" mobcount="10" moblevel_default="21">
 		<mob mob_id="17,5" startpoint="0" random="1,2"/>
 	</gamewave>
+	<gamewave id="5005004" override="2,3,4" trigger="0" triggervalue="105" delay="0" interval="10" number="2" mobcount="10" moblevel_default="22">
+		<mob mob_id="18,5" startpoint="0" random="1,2"/>
+	</gamewave>
 	<gamewave id="5006001" trigger="0" triggervalue="4" delay="0" interval="8" number="2" loop="0" mobcount="12" moblevel_default="18">
 		<mob mob_id="7,4" startpoint="0" random="1,1"/>
 	</gamewave>
-	<gamewave id="5006002" trigger="0" triggervalue="50" delay="0" interval="8" number="1" loop="0" mobcount="4" moblevel_default="19">
+	<gamewave id="5006002" trigger="0" triggervalue="50" delay="0" interval="7" number="1" loop="0" mobcount="4" moblevel_default="19">
 		<mob mob_id="4" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="5006003" trigger="0" triggervalue="90" delay="0" interval="24" number="2" loop="0" mobcount="12" moblevel_default="19">
+		<mob mob_id="15" startpoint="0" random="1"/>
+	</gamewave>
+	<gamewave id="5006003" override="3,4" trigger="0" triggervalue="90" delay="0" interval="12" number="2" loop="0" mobcount="12" moblevel_default="20">
 		<mob mob_id="15" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="5006004" trigger="0" triggervalue="115" delay="0" interval="12" number="2" loop="0" mobcount="12" moblevel_default="19">
@@ -543,8 +789,14 @@
 	<gamewave id="5007001" trigger="0" triggervalue="4" delay="0" interval="10" number="1" mobcount="8" moblevel_default="19">
 		<mob mob_id="2,17" startpoint="0" random="2,1"/>
 	</gamewave>
+	<gamewave id="5007001" override="3,4" trigger="0" triggervalue="4" delay="0" interval="8" number="1" loop="0" mobcount="6" moblevel_default="19">
+		<mob mob_id="7,17" startpoint="0" random="1,2"/>
+	</gamewave>
 	<gamewave id="5007002" trigger="5" triggervalue="40001,1" delay="0" interval="8" number="1" loop="0" mobcount="6" moblevel_default="19">
 		<mob mob_id="7,17" startpoint="0" random="1,2"/>
+	</gamewave>
+	<gamewave id="5007002" override="3,4" trigger="5" triggervalue="40001,1" delay="0" interval="8" number="1" mobcount="2" moblevel_default="19">
+		<mob mob_id="25" startpoint="0" random="1,2"/>
 	</gamewave>
 	<gamewave id="5007003" trigger="5" triggervalue="40001,0" delay="0" interval="10" number="2" mobcount="10" moblevel_default="19">
 		<mob mob_id="4,17" startpoint="0" random="1,1"/>
@@ -576,31 +828,37 @@
 	<gamewave id="5010002" trigger="1" triggervalue="5010005,0,2,90102" delay="0" interval="6" number="1" mobcount="12" moblevel_default="20">
 		<mob mob_id="2,18,8" startpoint="0" random="1,1,1"/>
 	</gamewave>
-	<gamewave id="5010002" override="3,4" trigger="1" triggervalue="5010005,0,2,90102" delay="0" interval="12" number="1" loop="0" mobcount="1" moblevel_default="19">
+	<gamewave id="5010002" override="3,4" trigger="1" triggervalue="5010005,0,2,90102" delay="0" interval="36" number="1" loop="0" mobcount="1" moblevel_default="19">
 		<mob mob_id="24" startpoint="0" random="1,1"/>
 	</gamewave>
 	<gamewave id="5010003" trigger="0" triggervalue="40" delay="6" interval="10" number="1" cutscene="xuedi_boss1" cutscene_BGM="BGM_Boss" cutscene_ambience="Amb_Snowfield_Boss_Show" mobcount="1" moblevel_default="19">
 		<mob mob_id="9" startpoint="5" random="1"/>
 	</gamewave>
-	<gamewave id="5010004" trigger="0" triggervalue="40" delay="0" interval="15" number="1" mobcount="8" moblevel_default="23">
+	<gamewave id="5010004" trigger="0" triggervalue="40" delay="6" interval="16" number="1" mobcount="8" moblevel_default="22">
 		<mob mob_id="8" startpoint="0" random="2"/>
 	</gamewave>
-	<gamewave id="5010005" trigger="4" triggervalue="5010003,1" delay="1" interval="15" number="1" mobcount="1" moblevel_default="22">
+	<gamewave id="5010005" trigger="4" triggervalue="5010003,1" delay="1" interval="15" number="1" mobcount="1" moblevel_default="21">
 		<mob mob_id="9" startpoint="5" random="1"/>
 	</gamewave>
-	<gamewave id="5010005" override="4" trigger="4" triggervalue="5010003,0,2,90103" delay="1" interval="15" number="1" mobcount="1" moblevel_default="23">
+	<gamewave id="5010005" override="4" trigger="1" triggervalue="5010003,0,2,90103" delay="16" interval="15" number="1" mobcount="1" moblevel_default="22">
 		<mob mob_id="9" startpoint="5" random="1"/>
 	</gamewave>
 	<gamewave id="5010006" trigger="1" triggervalue="5010005,0,2,90103" delay="15" interval="15" number="1" mobcount="1" moblevel_default="1">
 		<mob mob_id="900000" startpoint="5" random="1"/>
 	</gamewave>
-	<gamewave id="5010006" override="2,3,4" trigger="1" triggervalue="5010005,0,2,90103" delay="12.5" interval="15" number="1" mobcount="1" moblevel_default="1">
+	<gamewave id="5010006" override="3" trigger="1" triggervalue="5010005,0,2,90103" delay="12.5" interval="15" number="1" mobcount="1" moblevel_default="1">
+		<mob mob_id="90000" startpoint="5" random="1"/>
+	</gamewave>
+	<gamewave id="5010006" override="4" trigger="1" triggervalue="5010005,0,2,90103" delay="15" interval="30" number="1" mobcount="2" moblevel_default="1">
 		<mob mob_id="90000" startpoint="5" random="1"/>
 	</gamewave>
 	<gamewave id="5010007" trigger="1" triggervalue="5010005,0,2,90103" delay="0" interval="15" number="1" mobcount="4" moblevel_default="20">
 		<mob mob_id="8" startpoint="5" random="1"/>
 	</gamewave>
-	<gamewave id="5010008" trigger="1" triggervalue="5010006,0,2,900102" delay="4" interval="15" number="1" mobcount="1" moblevel_default="21">
+	<gamewave id="5010008" trigger="1" triggervalue="5010006,0,2,900102" delay="2" interval="15" number="1" mobcount="1" moblevel_default="21">
+		<mob mob_id="25" startpoint="5" random="1"/>
+	</gamewave>
+	<gamewave id="5010008" override="4" trigger="1" triggervalue="5010005,0,2,90103" delay="2" interval="15" number="1" mobcount="1" moblevel_default="21">
 		<mob mob_id="25" startpoint="5" random="1"/>
 	</gamewave>
 	<gamewave id="6001001" trigger="0" triggervalue="4" delay="0" interval="10" number="1" mobcount="15" moblevel_default="20">
@@ -2202,10 +2460,10 @@
 	<gamewave id="100002002" trigger="0" triggervalue="24" delay="0" interval="1" number="1" cutscene_BGM="BGM_Boss" mobcount="1">
 		<mob mob_id="13" startpoint="1" random="1"/>
 	</gamewave>
-	<gamewave id="1001" trigger="0" triggervalue="0" delay="6" interval="4" number="4" mobcount="22" moblevel_default="17">
+	<gamewave id="1001" trigger="0" triggervalue="0" delay="6" interval="4" number="4" mobcount="22" moblevel_default="19">
 		<mob mob_id="1,2" startpoint="3" random="1,1"/>
 	</gamewave>
-	<gamewave id="1002" trigger="0" triggervalue="27" delay="0" interval="5" number="2" mobcount="10" moblevel_default="17">
+	<gamewave id="1002" trigger="0" triggervalue="27" delay="0" interval="5" number="2" mobcount="10" moblevel_default="19">
 		<mob mob_id="17" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="1003" trigger="0" triggervalue="50" delay="5" interval="1" number="1" mobcount="1" moblevel_default="1">
@@ -2215,12 +2473,12 @@
 		<mob mob_id="4,7" startpoint="0" random="1,1"/>
 	</gamewave>
 	<gamewave id="1005" trigger="1" triggervalue="1003,0,1,0" delay="5" interval="1" number="1" mobcount="1" moblevel_default="1">
-		<mob mob_id="90000" startpoint="0" random="1"/>
+		<mob mob_id="90000" startpoint="3" random="1"/>
 	</gamewave>
-	<gamewave id="1006" trigger="1" triggervalue="1005,0,2,900102" delay="0" interval="5" number="1" mobcount="8" moblevel_default="17">
+	<gamewave id="1006" trigger="1" triggervalue="1005,0,2,900102" delay="0" interval="5" number="1" mobcount="8" moblevel_default="18">
 		<mob mob_id="8" startpoint="0" random="1"/>
 	</gamewave>
-	<gamewave id="1007" trigger="1" triggervalue="1005,0,1,0" delay="0" interval="4" number="2" mobcount="8" moblevel_default="16">
+	<gamewave id="1007" trigger="1" triggervalue="1005,0,1,0" delay="0" interval="4" number="2" mobcount="8" moblevel_default="18">
 		<mob mob_id="4" startpoint="0" random="1"/>
 	</gamewave>
 	<gamewave id="1011" trigger="0" triggervalue="5" delay="5" interval="1" number="1" moblevel_default="21">

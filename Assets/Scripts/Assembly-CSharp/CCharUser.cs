@@ -418,9 +418,22 @@ public class CCharUser : CCharPlayer {
 		m_curCharacterInfoLevel = m_curCharacterInfo?.Get(m_nLevel);
 		if (m_curCharacterInfoLevel != null)
 		{
+			float savedMoveSpeed   = m_Property.GetValue(kProEnum.MoveSpeed);
+			float savedMoveSpeedUp = m_Property.GetValue(kProEnum.Char_MoveSpeedUp);
 			m_Property.Initialize(ID, m_nLevel);
 			m_Property.UpdateSkill(this);
 			m_Property.UpdateEquip(this);
+			float newMoveSpeed = m_Property.GetValue(kProEnum.MoveSpeed);
+			if (newMoveSpeed < savedMoveSpeed)
+			{
+				m_Property.SetValueBase(kProEnum.MoveSpeed, savedMoveSpeed);
+			}
+
+			float newMoveSpeedUp = m_Property.GetValue(kProEnum.Char_MoveSpeedUp);
+			if (newMoveSpeedUp < savedMoveSpeedUp)
+			{
+				m_Property.SetValueBase(kProEnum.Char_MoveSpeedUp, savedMoveSpeedUp);
+			}
 			m_fHPMax = m_Property.GetValue(kProEnum.HPMax);
 			float hpUp = m_Property.GetValue(kProEnum.HPMaxUp);
 			if (hpUp != -1f) m_fHPMax *= (1f + hpUp / 100f);

@@ -58,16 +58,15 @@ public class iMobCenter : iBaseCenter
 	{
 		return Mathf.RoundToInt(CalculateScaledValue((float)startValue, (float)endValue, t, scaleType));
 	}
-	
-	private float CalculateBoostedScaledValue(float startValue, float endValue, float t, string scaleType, 
-		int currentLevel, int minBoost, int maxBoost)
+
+	private float CalculateBoostedScaledValue(float startValue, float endValue, float t, string scaleType, int currentLevel, int minBoost, int maxBoost)
 	{
 		float baseValue = CalculateScaledValue(startValue, endValue, t, scaleType);
 		if (minBoost <= 0 || maxBoost <= 0 || currentLevel > maxBoost)
 		{
 			return baseValue;
 		}
-		float boostAmount = 0.24f;
+		float boostAmount = 0.25f;
 		float boostFactor = 1f;
 		if (currentLevel <= minBoost)
 		{
@@ -76,7 +75,33 @@ public class iMobCenter : iBaseCenter
 		else if (currentLevel <= maxBoost)
 		{
 			float fadeT = (float)(currentLevel - minBoost) / (maxBoost - minBoost);
-			fadeT = 1f - Mathf.Pow(1f - fadeT, 1.24f);
+			fadeT = 1f - Mathf.Pow(1f - fadeT, 1.25f);
+			boostFactor = 1f + boostAmount * (1f - fadeT);
+		}
+		else
+		{
+			boostFactor = 1f;
+		}
+		return baseValue * boostFactor;
+	}
+
+	private float CalculateBoostedScaledValueDamage(float startValue, float endValue, float t, string scaleType, int currentLevel, int minBoost, int maxBoost)
+	{
+		float baseValue = CalculateScaledValue(startValue, endValue, t, scaleType);
+		if (minBoost <= 0 || maxBoost <= 0 || currentLevel > maxBoost)
+		{
+			return baseValue;
+		}
+		float boostAmount = 1.5f;
+		float boostFactor = 1f;
+		if (currentLevel <= minBoost)
+		{
+			boostFactor = 1f + boostAmount;
+		}
+		else if (currentLevel <= maxBoost)
+		{
+			float fadeT = (float)(currentLevel - minBoost) / (maxBoost - minBoost);
+			fadeT = 1f - Mathf.Pow(1f - fadeT, 2.5f);
 			boostFactor = 1f + boostAmount * (1f - fadeT);
 		}
 		else
@@ -91,6 +116,13 @@ public class iMobCenter : iBaseCenter
 	{
 		return Mathf.RoundToInt(CalculateBoostedScaledValue((float)startValue, (float)endValue, t, scaleType,
 			currentLevel, minBoost, maxBoost));
+	}
+
+	private int CalculateBoostedScaledValueDamageInt(int startValue, int endValue, float t, string scaleType,
+			int currentLevel, int minBoost, int maxBoost)
+	{
+		return Mathf.RoundToInt(CalculateBoostedScaledValueDamage((float)startValue, (float)endValue, t, scaleType,
+				currentLevel, minBoost, maxBoost));
 	}
 
 	private CMobInfoLevel GenerateLevelData(CMobInfo mobInfo, int targetLevel)
@@ -159,14 +191,14 @@ public class iMobCenter : iBaseCenter
 		}
 		if (baseLevel.fDamageMax > 0)
 		{
-			newLevel.fDamage = CalculateBoostedScaledValue(
-				baseLevel.fDamage,
-				baseLevel.fDamageMax,
-				t,
-				scaleType,
-				targetLevel,
-				newLevel.nMinBoost,
-				newLevel.nMaxBoost
+			newLevel.fDamage = CalculateBoostedScaledValueDamage(
+					baseLevel.fDamage,
+					baseLevel.fDamageMax,
+					t,
+					scaleType,
+					targetLevel,
+					newLevel.nMinBoost,
+					newLevel.nMaxBoost
 			);
 		}
 		else

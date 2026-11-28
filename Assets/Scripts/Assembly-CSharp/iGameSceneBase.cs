@@ -1417,9 +1417,9 @@ public class iGameSceneBase
 			CSoundScene.GetInstance().PlayBGM("BGM_Fail");
 			iGameApp.GetInstance().Flurry_LoseStage(m_curGameLevelInfo.nID);
 		}
-		int num2 = /*m_GameState.m_nLevelRewardGold +*/m_GameState.GainGoldInGame;
+		int num2 = m_GameState.m_nLevelRewardGold + m_GameState.GainGoldInGame;
 		m_DataCenter.AddGold(num2);
-		CAchievementManager.GetInstance().AddAchievement(9, new object[1] { num2 });
+		CAchievementManager.GetInstance().AddAchievement(9, new object[1] { m_GameState.GainGoldInGame });
 		int numCrystal = m_GameState.GainCrystalInGame;
 		m_DataCenter.AddCrystal(numCrystal);
 		if (numCrystal > 0)

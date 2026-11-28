@@ -31,6 +31,7 @@
 	<task id="2003" type="1" EggLife="45" IDList="40001" NUMList="1"/>
 	<task id="2004" type="5" FinishList="2" FinishValueList="2"/>
 	<task id="2005" type="2" IDList="50000" NUMList="8"/>
+	<task id="2005" override="4" type="2" IDList="50000" NUMList="16"/>
 	<task id="2006" type="3" override="0" FinishList="2" WaveCount="3" ZhaLanLife="150"/>
 	<task id="2006" type="3" FinishList="2" WaveCount="3" ZhaLanLife="125"/>
 	<task id="2006" type="3" override="4" FinishList="2" WaveCount="3" ZhaLanLife="75"/>
@@ -39,10 +40,14 @@
 	<task id="2009" type="5" FinishList="2" FinishValueList="2"/>
 	<task id="2010" type="2" IDList="60000" NUMList="2"/>
 	<task id="2010" type="2" override="0" IDList="6,900000" NUMList="1,1"/>
+	<task id="2010" type="2" override="4" IDList="60000" NUMList="3"/>
 	<task id="3001" type="5" FinishList="2" FinishValueList="2"/>
 	<task id="3002" type="5" FinishList="2" FinishValueList="2"/>
 	<task id="3003" type="4" FinishList="1" FinishValueList="180"/>
 	<task id="3004" type="7" FinishList="1" FinishValueList="135"/>
+	<task id="3004" override="0" type="7" FinishList="1" FinishValueList="150"/>
+	<task id="3004" override="2,3" type="7" FinishList="1" FinishValueList="120"/>
+	<task id="3004" override="4" type="7" FinishList="1" FinishValueList="105"/>
 	<task id="3005" type="2" IDList="10,11" NUMList="12,8"/>
 	<task id="3006" type="4" FinishList="1" FinishValueList="120"/>
 	<task id="3007" type="5" FinishList="2" FinishValueList="2"/>
@@ -54,7 +59,7 @@
 	<task id="4003" type="3" FinishList="2" WaveCount="3" ZhaLanLife="450"/>
 	<task id="4003" override="2,3" type="3" FinishList="2" WaveCount="3" ZhaLanLife="350"/>
 	<task id="4003" override="4" type="3" FinishList="2" WaveCount="3" ZhaLanLife="225"/>
-	<task id="4004" type="1" EggLife="175" IDList="40001" NUMList="2"/>
+	<task id="4004" type="1" EggLife="125" IDList="40001" NUMList="2"/>
 	<task id="4005" type="2" IDList="3" NUMList="1"/>
 	<task id="4006" type="5" FinishList="2" FinishValueList="2"/>
 	<task id="4007" type="4" FinishList="1" FinishValueList="150"/>
@@ -62,16 +67,17 @@
 	<task id="4009" type="5" FinishList="2" FinishValueList="2"/>
 	<task id="4010" type="2" IDList="14" NUMList="1"/>
 	<task id="5001" type="5" FinishList="2" FinishValueList="2"/>
-	<task id="5002" type="1" EggLife="200" IDList="40001" NUMList="3"/>
+	<task id="5002" type="1" EggLife="150" IDList="40001" NUMList="3"/>
 	<task id="5003" type="7" FinishList="1" FinishValueList="180"/>
 	<task id="5004" type="5" FinishList="2" FinishValueList="2"/>
-	<task id="5005" type="2" IDList="15" NUMList="25"/>
+	<task id="5005" type="2" IDList="15" NUMList="20"/>
+	<task id="5005" override="3,4" type="2" IDList="15" NUMList="25"/>
 	<task id="5006" type="4" FinishList="1" FinishValueList="150"/>
-	<task id="5007" type="1" EggLife="200" IDList="40001" NUMList="3"/>
+	<task id="5007" type="1" EggLife="125" IDList="40001" NUMList="3"/>
 	<task id="5008" type="5" FinishList="2" FinishValueList="2"/>
 	<task id="5009" type="3" FinishList="2" WaveCount="3" ZhaLanLife="575"/>
 	<task id="5009" override="0" type="3" FinishList="2" WaveCount="3" ZhaLanLife="625"/>
-	<task id="5009" override="2,3" type="3" FinishList="2" WaveCount="3" ZhaLanLife="450"/>
+	<task id="5009" override="2,3" type="3" FinishList="2" WaveCount="3" ZhaLanLife="400"/>
 	<task id="5009" override="4" type="3" FinishList="2" WaveCount="3" ZhaLanLife="250"/>
 	<task id="5010" type="2" IDList="9" NUMList="2"/>
 	<task id="6001" type="4" FinishList="1" FinishValueList="180"/>
@@ -226,9 +232,12 @@
 	<task id="20010" type="2" IDList="1303,2103" NUMList="1,2"/>
 	<task id="100001" type="2" IDList="6" NUMList="1"/>
 	<task id="101" type="7" FinishList="1" FinishValueList="225"/>
+	<task id="101" override="0" type="7" FinishList="1" FinishValueList="240"/>
+	<task id="101" override="3" type="7" FinishList="1" FinishValueList="210"/>
+	<task id="101" override="4" type="7" FinishList="1" FinishValueList="195"/>
 	<task id="102" type="3" FinishList="2" WaveCount="4" ZhaLanLife="425"/>
 	<task id="102" override="0" type="3" FinishList="2" WaveCount="4" ZhaLanLife="500"/>
 	<task id="102" override="2,3" type="3" FinishList="2" WaveCount="4" ZhaLanLife="350"/>
 	<task id="102" override="4" type="3" FinishList="2" WaveCount="4" ZhaLanLife="200"/>
-	<task id="103" type="1" EggLife="150" IDList="40001" NUMList="3"/>
+	<task id="103" type="1" EggLife="135" IDList="40001" NUMList="3"/>
 </taskinfo>
