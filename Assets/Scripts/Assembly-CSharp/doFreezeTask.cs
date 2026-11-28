@@ -4,11 +4,10 @@ using UnityEngine;
 public class doFreezeTask : Task
 {
 	protected float m_fFreezeTime;
-
 	protected float m_fFreezeTimeCount;
 
 	public doFreezeTask(Node node)
-		: base(node)
+	: base(node)
 	{
 	}
 
@@ -19,7 +18,7 @@ public class doFreezeTask : Task
 		{
 			float value = cCharMob.Property.GetValue(kProEnum.FreezeTimeMinuseRate);
 			m_fFreezeTime = cCharMob.m_fFreezeTime * (1f - value);
-			m_fFreezeTimeCount = 0f;
+			m_fFreezeTimeCount = Mathf.Min(cCharMob.m_fFreezeElapsed, m_fFreezeTime);
 			cCharMob.CrossAnim(kAnimEnum.Idle, WrapMode.Loop, 0.3f, 1f, 0f);
 		}
 	}
@@ -31,7 +30,12 @@ public class doFreezeTask : Task
 		{
 			return kTreeRunStatus.Failture;
 		}
+		if (cCharMob.m_bHurting)
+		{
+			return kTreeRunStatus.Executing;
+		}
 		m_fFreezeTimeCount += deltaTime;
+		cCharMob.m_fFreezeElapsed = m_fFreezeTimeCount;
 		if (m_fFreezeTimeCount < m_fFreezeTime)
 		{
 			return kTreeRunStatus.Executing;

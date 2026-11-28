@@ -626,7 +626,21 @@ public class MyUtils
 
 	public static float formula_armor2protect(float armor)
 	{
-		return armor / 10f;
+		if (armor <= 0f)
+		{
+			return 0f;
+		}
+		const float armorPeak = 1.00375f / (2f * 0.00375f);
+		if (armor > armorPeak)
+		{
+			armor = armorPeak;
+		}
+		float protect = armor - 0.00375f * armor * (armor - 1f);
+		if (protect < 0f)
+		{
+			protect = 0f;
+		}
+		return protect;
 	}
 
 	public static bool FindStartDate(ref DateTime start, DateTime today, int nDay, int nHour, int nWeekDay)
