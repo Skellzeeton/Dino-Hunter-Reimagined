@@ -65,7 +65,7 @@ public class iWeaponCenter : iBaseCenter
 			"{color:00ABFFFF}Melee weapons are incredible crowd control weapons and boss killers, but they're very heavy and hard to use.{color}",
 			"{color:870096FF}Rifles are great because they increase your speed, although they lack damage and cannot crit.{color}",
 			"{color:009600FF}Shotguns are overall good crowd control weapons, though they deal noticeably less DPS than weapons like Crossbows.{color}",
-			"{color:000096FF}Flamethrowers deal crowd control damage plus extra damage over time, and they slow dinos. Good for support, but DPS is mediocre.{color}",
+			"{color:000096FF}Flamethrowers deal crowd control damage plus extra damage over time, and they slow dinos. Good for debuffs.{color}",
 			"{color:D1FF00FF}Cannons are amazing for crowd control, but their weight makes them hard to use and they cannot crit while lacking DPS.{color}"
 		};
 
@@ -155,7 +155,7 @@ public class iWeaponCenter : iBaseCenter
 			string typeDesc = GetWeaponTypeDescription(curLevel.nType);
 			if (!string.IsNullOrEmpty(typeDesc))
 				lines.Add(typeDesc);
-			lines.Add(isInitial ? "Initial Stats:" : "Next Upgrade:");
+			lines.Add(isInitial ? "Base Stats:" : "Next Upgrade:");
 			if (statStrings.Count > 0)
 				lines.Add(string.Join(", ", statStrings));
 			else

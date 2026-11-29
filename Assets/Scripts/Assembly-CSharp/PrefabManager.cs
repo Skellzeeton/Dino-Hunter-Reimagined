@@ -285,6 +285,7 @@ public class PrefabManager
 		m_dictData.Add(1400, "Artist/Effect/Skill/atk01/atk01_pfb");
 		m_dictData.Add(1401, "Artist/Effect/Skill/atk02/atk02_pfb");
 		m_dictData.Add(1402, "Artist/Effect/Skill/rush/rush");
+		m_dictData.Add(1403, "Artist/Effect/Skill/shock/shock_01_pfb");
 		m_dictData.Add(1404, "Artist/Effect/Character/charge_02/charge_02_01_pfb");
 		m_dictData.Add(1405, "Artist/Effect/Character/charge_03/charge_03_01_pfb");
 		m_dictData.Add(1406, "Artist/Effect/Skill/blink/blink_01_pfb");

@@ -517,7 +517,7 @@ public class CCharPlayer : CCharBase
 		m_CarryItemObj = null;
 		m_nCarryItemBuffSlot = -1;
 		m_ltNetPath = new List<Vector3>();
-		if (base.m_GameScene.CurGameLevelInfo != null && base.m_GameScene.CurGameLevelInfo.sSceneName == "SceneSnow")
+		if (base.m_GameScene.CurGameLevelInfo != null && base.m_GameScene.CurGameLevelInfo.sSceneName.StartsWith("SceneSnow"))
 		{
 			iStepEffectLeft component = m_ModelEntity.GetComponent<iStepEffectLeft>();
 			if (component != null)

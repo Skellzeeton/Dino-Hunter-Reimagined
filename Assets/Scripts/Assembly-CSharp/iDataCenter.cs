@@ -49,7 +49,7 @@ public class iDataCenter
 		return string.Equals(data.version, m_sSaveVersion, StringComparison.Ordinal);
 	}
 
-	protected string m_sSaveVersion = "0.1";
+	protected string m_sSaveVersion = "1.0";
 	protected string m_sGameVersion = "0.5a";
 	protected SafeInteger m_nGold;
 	protected SafeInteger m_nCrystal;
@@ -2456,6 +2456,49 @@ public class iDataCenter
 	public void ClearPassedLevel()
 	{
 		m_ltLevelSaveInfo.Clear();
+	}
+
+	public bool IsMaterialUnlockedForPurchase(int materialID)
+	{
+		int firstLevel = GetFirstLevelForMaterial(materialID);
+		if (firstLevel <= 0)
+			return false;
+		return IsLevelPassed(firstLevel);
+	}
+
+	public int GetFirstLevelForMaterial(int materialID)
+	{
+		iGameData gameData = iGameApp.GetInstance().m_GameData;
+		if (gameData == null) return -1;
+		iGameLevelCenter levelCenter = gameData.GetGameLevelCenter();
+		if (levelCenter == null) return -1;
+		var groups = levelCenter.GetDataGroup();
+		if (groups == null || groups.Count == 0) return -1;
+		HashSet<int> mainStageLevels = new HashSet<int>();
+		foreach (var group in groups.Values)
+		{
+			if (group == null || group.ltLevelList == null) continue;
+			for (int i = 0; i < group.ltLevelList.Count; i++)
+				mainStageLevels.Add(group.ltLevelList[i]);
+		}
+		if (mainStageLevels.Count == 0) return -1;
+		var levels = levelCenter.GetData();
+		if (levels == null) return -1;
+		int best = -1;
+		foreach (var kvp in levels)
+		{
+			GameLevelInfo level = kvp.Value;
+			if (level == null || level.ltRewardMaterial == null) continue;
+			if (!mainStageLevels.Contains(level.nID)) continue;
+			for (int i = 0; i < level.ltRewardMaterial.Count; i++)
+			{
+				CRewardMaterial reward = level.ltRewardMaterial[i];
+				if (reward == null || reward.nID != materialID) continue;
+				if (best < 0 || level.nID < best) best = level.nID;
+				break;
+			}
+		}
+		return best;
 	}
 
 	public void SetLevelIgnoreCG(int nLevel, bool bIgnore)

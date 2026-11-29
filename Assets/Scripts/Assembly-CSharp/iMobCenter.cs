@@ -92,7 +92,7 @@ public class iMobCenter : iBaseCenter
 		{
 			return baseValue;
 		}
-		float boostAmount = 1.5f;
+		float boostAmount = 0.85f;
 		float boostFactor = 1f;
 		if (currentLevel <= minBoost)
 		{
@@ -101,7 +101,7 @@ public class iMobCenter : iBaseCenter
 		else if (currentLevel <= maxBoost)
 		{
 			float fadeT = (float)(currentLevel - minBoost) / (maxBoost - minBoost);
-			fadeT = 1f - Mathf.Pow(1f - fadeT, 2.5f);
+			fadeT = 1f - Mathf.Pow(1f - fadeT, 1.85f);
 			boostFactor = 1f + boostAmount * (1f - fadeT);
 		}
 		else

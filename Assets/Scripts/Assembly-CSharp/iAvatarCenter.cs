@@ -54,46 +54,58 @@ public class iAvatarCenter : iBaseCenter
 
 	public static class AvatarDescriptionBuilder
 	{
+		private static bool IsMovementSpeedStat(kProEnum stat)
+		{
+			return stat == kProEnum.MoveSpeed || stat == kProEnum.Char_MoveSpeedUp;
+		}
+		private static bool IsEncodedMovementSpeedValue(kProEnum stat, float value)
+		{
+			return IsMovementSpeedStat(stat) && value >= 65536f && value <= 65636f;
+		}
+		private static float NormalizeMovementSpeedValue(kProEnum stat, float value)
+		{
+			return IsEncodedMovementSpeedValue(stat, value) ? value - 65536f : value;
+		}
 		public static string BuildDesc(CAvatarInfoLevel curLevel)
 		{
 			if (curLevel == null) return string.Empty;
-
 			List<string> descLines = new();
 			List<string> hpParts = new();
-
 			for (int j = 0; j < curLevel.arrValueX.Length; j++)
 			{
 				int statEnum = curLevel.arrValueX[j];
-				float statValue = curLevel.arrValueY[j];
 				if (statEnum == 0) continue;
-				if ((kProEnum)statEnum == kProEnum.Protect) continue;
-				bool isPercent = IsPercentStat((kProEnum)statEnum);
+				kProEnum statPro = (kProEnum)statEnum;
+				if (statPro == kProEnum.Protect) continue;
+				float rawStatValue = curLevel.arrValueY[j];
+				float statValue = NormalizeMovementSpeedValue(statPro, rawStatValue);
+				bool isPercent = IsPercentStat(statPro) || IsEncodedMovementSpeedValue(statPro, rawStatValue);
 				string sign = statValue >= 0 ? "Increases By " : "Decreases By ";
 				string colorCode = statValue >= 0 ? "1EFF0000" : "FF0000FF";
 				string coloredValue = string.Format("{{color:{0}}}{1}{2}{{color}}", colorCode, statValue, isPercent ? "%" : "");
-				if ((kProEnum)statEnum == kProEnum.Char_RecoverLife)
+				if (statPro == kProEnum.Char_RecoverLife)
 				{
 					descLines.Add("Slowly regenerates " + coloredValue + " of your Max HP every 20 seconds.");
 				}
-				else if ((kProEnum)statEnum == kProEnum.Char_RecoverBullet)
+				else if (statPro == kProEnum.Char_RecoverBullet)
 				{
 					descLines.Add("Slowly regenerates " + coloredValue + " of your Max Ammo every 20 seconds.");
 				}
-				else if ((kProEnum)statEnum == kProEnum.AntiStun)
+				else if (statPro == kProEnum.AntiStun)
 				{
 					descLines.Add("You have a " + coloredValue + " chance to avoid stuns.");
 				}
-				else if ((kProEnum)statEnum == kProEnum.HPMax)
+				else if (statPro == kProEnum.HPMax)
 				{
 					hpParts.Add(coloredValue);
 				}
-				else if ((kProEnum)statEnum == kProEnum.HPMaxUp)
+				else if (statPro == kProEnum.HPMaxUp)
 				{
 					hpParts.Add(coloredValue);
 				}
 				else
 				{
-					descLines.Add(GetStatName((kProEnum)statEnum) + " " + sign + coloredValue);
+					descLines.Add(GetStatName(statPro) + " " + sign + coloredValue);
 				}
 			}
 			if (hpParts.Count > 0)
@@ -101,7 +113,6 @@ public class iAvatarCenter : iBaseCenter
 				string hpLine = "HP " + (hpParts.Count == 2 ? "increases by " + hpParts[0] + " & " + hpParts[1] : "increases by " + hpParts[0]);
 				descLines.Insert(0, hpLine);
 			}
-
 			return descLines.Count > 0 ? string.Join("\n", descLines) : "nothing...";
 		}
 
@@ -110,37 +121,41 @@ public class iAvatarCenter : iBaseCenter
 			if (curLevel == null) return string.Empty;
 			List<string> upLines = new()
 			{
-				prevLevel != null ? "Next Upgrade:" : "Initial Stats:"
+				prevLevel != null ? "Next Upgrade:" : "Base Stats:"
 			};
 			string hpStat = null;
 			string hpUpStat = null;
 			for (int j = 0; j < curLevel.arrValueX.Length; j++)
 			{
-				if (curLevel.arrValueX[j] == 0) continue;
-
 				int statEnum = curLevel.arrValueX[j];
 				if (statEnum == 0) continue;
 
-				float prevVal = 0f;
+				kProEnum statPro = (kProEnum)statEnum;
+
+				float rawPrevVal = 0f;
 				if (prevLevel != null)
 				{
 					for (int i = 0; i < prevLevel.arrValueX.Length; i++)
 					{
 						if (prevLevel.arrValueX[i] == statEnum)
 						{
-							prevVal = prevLevel.arrValueY[i];
+							rawPrevVal = prevLevel.arrValueY[i];
 							break;
 						}
 					}
 				}
-				float curVal = curLevel.arrValueY[j];
+				float rawCurVal = curLevel.arrValueY[j];
+				float prevVal = NormalizeMovementSpeedValue(statPro, rawPrevVal);
+				float curVal = NormalizeMovementSpeedValue(statPro, rawCurVal);
 				if (curVal <= 0 && prevLevel != null) continue;
 				float delta = curVal - prevVal;
-				bool isPercent = IsPercentStat((kProEnum)statEnum);
+				bool isPercent = IsPercentStat(statPro)
+				|| IsEncodedMovementSpeedValue(statPro, rawCurVal)
+				|| IsEncodedMovementSpeedValue(statPro, rawPrevVal);
 				string percentStr = isPercent ? "%" : "";
 				string colorCode = curVal >= 0 ? "1EFF0000" : "FF0000FF";
 				string coloredCurVal = string.Format("{{color:{0}}}{1}{2}{{color}}", colorCode, curVal, percentStr);
-				if ((kProEnum)statEnum == kProEnum.HPMax)
+				if (statPro == kProEnum.HPMax)
 				{
 					if (prevLevel != null && prevVal > 0 && delta != 0)
 					{
@@ -155,7 +170,7 @@ public class iAvatarCenter : iBaseCenter
 						hpStat = coloredCurVal;
 					}
 				}
-				else if ((kProEnum)statEnum == kProEnum.HPMaxUp)
+				else if (statPro == kProEnum.HPMaxUp)
 				{
 					if (prevLevel != null && prevVal > 0 && delta != 0)
 					{
@@ -172,7 +187,7 @@ public class iAvatarCenter : iBaseCenter
 				}
 				else
 				{
-					string statName = GetStatName((kProEnum)statEnum);
+					string statName = GetStatName(statPro);
 					string line;
 					if (prevLevel != null && prevVal > 0)
 					{

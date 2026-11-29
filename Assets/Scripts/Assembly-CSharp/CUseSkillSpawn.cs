@@ -3,21 +3,26 @@ using UnityEngine;
 public class CUseSkillSpawn : CUseSkill
 {
 	protected bool m_bSkillEffective;
-
 	protected float m_fTimeAnim;
-
 	protected float m_fTimeAnimCount;
-
 	protected float m_fTimePoint;
-
 	protected float m_fTimePointCount;
-
 	protected int m_nSpawnID;
-
 	protected int m_nBonePart;
+
+	protected bool IsTargetBlockedByObstacle(CCharBase charbase)
+	{
+		if (m_Target == null || m_Target.isDead)
+			return false;
+		Vector3 origin = charbase.GetBone(1).position;
+		Vector3 targetPos = m_Target.GetBone(1).position;
+		return Physics.Linecast(origin, targetPos, 1 << 31);
+	}
 
 	public override kUseSkillStatus OnEnter(CCharBase charbase)
 	{
+		if (charbase is CCharMob && IsTargetBlockedByObstacle(charbase))
+			return kUseSkillStatus.Failure;
 		kAnimEnum type = (kAnimEnum)m_pSkillInfoLevel.nAnim;
 		if (charbase.GetActionLen(type) == 0f)
 		{

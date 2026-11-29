@@ -371,6 +371,8 @@ public class PrefabPath
 	public const int slash_tail = 1401;
 
 	public const int pterodactyl_rush = 1402;
+
+	public const int headhitground = 1403;
 	
 	public const int dragon_car = 1404;
 

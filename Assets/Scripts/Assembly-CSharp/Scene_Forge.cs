@@ -457,6 +457,8 @@ public class Scene_Forge : MonoBehaviour
 			return;
 		}
 		GoodsNeedItemBuy component = control.GetComponent<GoodsNeedItemBuy>();
+		if (component == null) return;
+		if (component.IsLocked()) return;
 		if (component.m_nIndex >= 0 && component.m_nIndex < next.m_ltGoodsNeed.Count)
 		{
 			int nID = next.m_ltGoodsNeed[component.m_nIndex].m_nID;

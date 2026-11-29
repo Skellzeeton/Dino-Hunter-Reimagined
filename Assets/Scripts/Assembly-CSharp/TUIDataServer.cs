@@ -3275,6 +3275,11 @@
 				{
 					return;
 				}
+				if (!m_DataCenter.IsMaterialUnlockedForPurchase(wParam))
+				{
+					Debug.LogWarning("[SceneForge] Rejected purchase of locked material " + wParam);
+					return;
+				}
 				if (itemInfo.isCrystalPurchase)
 				{
 					int num2 = itemInfo.nPurchasePrice * rparam;

@@ -724,6 +724,16 @@ public class iGameSceneBase
 		}
 	}
 
+	private static readonly HashSet<int> s_noWorldMonsterTaskTypes = new HashSet<int> { 3, 4, 7 };
+
+	private bool IsWorldMonsterAllowedForCurrentTask()
+	{
+		CTaskInfo taskInfo = m_GameData.GetTaskInfo(m_nCurTaskID);
+		if (taskInfo == null)
+			return true;
+		return !s_noWorldMonsterTaskTypes.Contains(taskInfo.nType);
+	}
+
 	public virtual void StartGame()
 	{
 		if (m_curGameLevelInfo == null)
@@ -913,33 +923,16 @@ public class iGameSceneBase
 		m_MGManager.Start();
 		//Currency dino spawn (first part)
 		m_ltRefreshWorldMonster.Clear();
-		if (!m_bIsSkyScene && !isTutorialStage)
+		if (!m_bIsSkyScene && !isTutorialStage && IsWorldMonsterAllowedForCurrentTask())
 		{
 			iServerVerify.CServerConfigInfo serverConfigInfo = iServerVerify.GetInstance().GetServerConfigInfo();
 			if (serverConfigInfo != null && serverConfigInfo.m_ltWorldMonsterInfo != null)
 			{
 				CTaskInfo taskInfo = m_GameData.GetTaskInfo(m_nCurTaskID);
-				string currentSceneName = SceneManager.GetActiveScene().name;
 				foreach (iServerVerify.CServerConfigInfo.CWorldMonsterInfo item2 in serverConfigInfo.m_ltWorldMonsterInfo)
 				{
-					bool isIgnoredMap = false;
-					if (taskInfo != null && taskInfo.nType == 4 && item2.m_ltIgnoreMap != null && item2.m_ltIgnoreMap.Count > 0)
-					{
-						foreach (string ignoreMapName in item2.m_ltIgnoreMap)
-						{
-							if (string.Equals(currentSceneName, ignoreMapName, StringComparison.OrdinalIgnoreCase))
-							{
-								isIgnoredMap = true;
-								break;
-							}
-						}
-					}
-					if (isIgnoredMap)
-					{
-						continue;
-					}
-					if ((taskInfo == null || !item2.m_ltTaskTypeLimit.Contains(taskInfo.nType)) && 
-					    dataCenter.GetWorldMonsterKill(item2.m_nMobID) < item2.m_nDailyMax)
+					if ((taskInfo == null || !item2.m_ltTaskTypeLimit.Contains(taskInfo.nType)) &&
+					dataCenter.GetWorldMonsterKill(item2.m_nMobID) < item2.m_nDailyMax)
 					{
 						CWorldMonster cWorldMonster = new CWorldMonster();
 						cWorldMonster.nMobID = item2.m_nMobID;
@@ -1904,7 +1897,7 @@ public class iGameSceneBase
 				}
 			}
 			//Currency dino spawn (second part)
-			if (m_ltRefreshWorldMonster.Count > 0 && m_Status == kGameStatus.Gameing)
+			if (m_ltRefreshWorldMonster.Count > 0 && m_Status == kGameStatus.Gameing && IsWorldMonsterAllowedForCurrentTask())
 			{
 				float currentGameTime = m_GameState.GetGameTime();
 				foreach (CWorldMonster item3 in m_ltRefreshWorldMonster)
@@ -3239,6 +3232,8 @@ public class iGameSceneBase
 										AddObject(257, v3GroundPos, Vector3.forward);
 										break;
 									case "Yulin_toudan01":
+									case "Yulin_toudan02":
+									case "Yulin_toudan02_night_rainy":
 									case "Yulin_toudan05":
 										AddObject(259, v3GroundPos, Vector3.forward);
 										break;

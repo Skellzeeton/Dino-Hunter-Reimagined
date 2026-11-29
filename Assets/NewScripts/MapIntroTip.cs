@@ -99,9 +99,9 @@ public class MapIntroTip : MonoBehaviour
             case 6:
                 return sceneName == "SceneGorge_DeathValley";
             case 7:
-                return sceneName == "SceneSnow";
+                return sceneName.StartsWith("SceneSnow");
             case 8:
-                return sceneName == "SceneIce";
+                return sceneName.StartsWith("SceneIce");
             case 9:
                 return sceneName == "SceneScorch";
             default:

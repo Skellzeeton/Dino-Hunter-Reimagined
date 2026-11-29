@@ -39,6 +39,28 @@ public class PopupWeaponUpdate : MonoBehaviour
 		base.gameObject.transform.localPosition = new Vector3(0f, -1000f, base.gameObject.transform.localPosition.z);
 	}
 
+	private void UpdateBuyButtonLocks(TUIWeaponLevelInfo levelInfo)
+	{
+		if (levelInfo == null) return;
+		iGameData gameData = iGameApp.GetInstance().m_GameData;
+		if (gameData == null) return;
+		iDataCenter dataCenter = gameData.GetDataCenter();
+		if (dataCenter == null) return;
+
+		GoodsNeedItemBuy[] buyButtons = GetComponentsInChildren<GoodsNeedItemBuy>(true);
+		foreach (GoodsNeedItemBuy btn in buyButtons)
+		{
+			if (btn == null) continue;
+			if (btn.m_nIndex < 0 || btn.m_nIndex >= levelInfo.m_ltGoodsNeed.Count)
+			{
+				btn.SetLocked(false);
+				continue;
+			}
+			int matID = levelInfo.m_ltGoodsNeed[btn.m_nIndex].m_nID;
+			btn.SetLocked(!dataCenter.IsMaterialUnlockedForPurchase(matID));
+		}
+	}
+
 	public void Clear()
 	{
 		for (int i = 0; i < m_arrGoodsNeedItem.Length; i++)
@@ -177,5 +199,6 @@ public class PopupWeaponUpdate : MonoBehaviour
 				m_arrGoodsNeedItem[i].ShowGoodsNeedItem(tUIGoodsNeedInfo.m_nID, materialCount, nNeedCount);
 			}
 		}
+		UpdateBuyButtonLocks(tUIWeaponLevelInfo);
 	}
 }

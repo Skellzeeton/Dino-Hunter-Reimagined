@@ -67,42 +67,42 @@
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="20"/>
 		</MonsterNumLimit>
-		<RewardMaterial material="100010,100021" mincount="5,4" maxcount="7,5"/>
+		<RewardMaterial material="100010,100021,100035" mincount="5,4,2" maxcount="7,5,3"/>
 		<recommend recommendtype="1" recommandid="3" recommandlevel="1"/>
     </gamelevel>
     <gamelevel id="1009" override="0" BGM="BGM_Timed" BGM_ambience="Amb_Map01_Rainforest_night" scenename="Yulin_ultimate02_night" bp_cfg="250101" gamewave="1009001,1009002,1009003,1009004" task="1009" sp_cfg_ground="250111" exp="78" gold="28" desc="Kill all dinos in under 3:15 minutes">
         <MonsterNumLimit>
             <limit type="1" maxnumber="20"/>
         </MonsterNumLimit>
-        <RewardMaterial material="100010,100021" mincount="5,4" maxcount="7,5"/>
+        <RewardMaterial material="100010,100021,100035" mincount="5,4,2" maxcount="7,5,3"/>
         <recommend recommendtype="1" recommandid="3" recommandlevel="1"/>
     </gamelevel>
     <gamelevel id="1009" override="2,3" BGM="BGM_Timed" BGM_ambience="Amb_Map01_Rainforest_night" scenename="Yulin_ultimate02_night" bp_cfg="250101" gamewave="1009001,1009002,1009003,1009004" task="1009" sp_cfg_ground="250111" exp="78" gold="28" desc="Kill all dinos in under 2:45 minutes">
         <MonsterNumLimit>
             <limit type="1" maxnumber="24"/>
         </MonsterNumLimit>
-        <RewardMaterial material="100010,100021" mincount="5,4" maxcount="7,5"/>
+        <RewardMaterial material="100010,100021,100035" mincount="5,4,2" maxcount="7,5,3"/>
         <recommend recommendtype="1" recommandid="3" recommandlevel="1"/>
 	</gamelevel>
 	<gamelevel id="1009" override="4" BGM="BGM_Timed" BGM_ambience="Amb_Map01_Rainforest_night" scenename="Yulin_ultimate02_night" bp_cfg="250101" gamewave="1009001,1009002,1009003,1009004" task="1009" sp_cfg_ground="250111" exp="78" gold="28" desc="Kill all dinos in under 2:30 minutes">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="32"/>
 		</MonsterNumLimit>
-		<RewardMaterial material="100010,100021" mincount="5,4" maxcount="7,5"/>
+		<RewardMaterial material="100010,100021,100035" mincount="5,4,2" maxcount="7,5,3"/>
 		<recommend recommendtype="1" recommandid="3" recommandlevel="1"/>
 	</gamelevel>
 	<gamelevel id="1010" iconoverride="9" BGM="" BGM_ambience="Amb_Raining" scenename="SceneForest_Rainy" bp_cfg="20101" gamewave="1010001,1010002,1010003,1010004" task="1010" sp_cfg_ground="20111" exp="170" gold="56" desc="Hunt Triterrortops x 1"  hp_cfg_def="40501">
 		<MonsterNumLimit> 
 			<limit type="1" maxnumber="16"/>
 		</MonsterNumLimit>
-		<RewardMaterial material="100012,100013" mincount="1,1" maxcount="1,1"/>
+		<RewardMaterial material="100012,100013,100036" mincount="1,1,1" maxcount="1,1,1"/>
 		<recommend recommendtype="1" recommandid="1" recommandlevel="2"/>
 	</gamelevel>
 	<gamelevel id="1010" override="4" iconoverride="9" BGM="" BGM_ambience="Amb_Raining" scenename="SceneForest_Rainy" bp_cfg="20101" gamewave="1010001,1010002,1010003,1010004,1010005" task="1010" sp_cfg_ground="20111" exp="170" gold="56" desc="Hunt Triterrortops x 1"  hp_cfg_def="40501">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="16"/>
 		</MonsterNumLimit>
-		<RewardMaterial material="100012,100013" mincount="1,1" maxcount="1,1"/>
+		<RewardMaterial material="100012,100013,100036" mincount="1,1,1" maxcount="1,1,1"/>
 		<recommend recommendtype="1" recommandid="1" recommandlevel="2"/>
 	</gamelevel>
 	<gamelevel id="2001" cutscene_ambience="Amb_Volcano_Show" BGM="BGM_Map03" BGM_ambience="Amb_Map03_Volcano" scenename="SceneLava2" bp_cfg="40101" gamewave="2001001,2001002" task="2001" sp_cfg_ground="40111" cutscene="yanjiang01_open" exp="84" gold="14" desc="Kill all dinos&#xA;Melee weapons only" limitweapon="1"  hp_cfg_def="40501">
@@ -130,7 +130,7 @@
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="12"/>
 		</MonsterNumLimit>
-		<RewardMaterial material="100006" mincount="4" maxcount="6"/>
+		<RewardMaterial material="100006,100035" mincount="4,2" maxcount="6,3"/>
 		<recommend recommendtype="1" recommandid="1" recommandlevel="2"/>
 	</gamelevel>
 	<gamelevel id="2005" BGM="BGM_Map03" BGM_ambience="Amb_Map03_Volcano" scenename="SceneLava2" bp_cfg="40101" gamewave="2005001,2005002,2005003,2005004,2005005,2005006,2005007" task="2005" sp_cfg_ground="40111" exp="120" gold="30" desc="Hunt Gloomwretch Killosaurus x 8" hp_cfg_def="40501">
@@ -294,54 +294,61 @@
 		<RewardMaterial material="100022,100031" mincount="4,2" maxcount="6,4"/>
         <recommend recommendtype="1" recommandid="21" recommandlevel="3"/>
 	</gamelevel>
-	<gamelevel id="4001" BGM="BGM_Map02" override="4" BGM_ambience="Amb_Map04_Snowfield" cutscene_ambience="Amb_Glacier_Show" scenename="SceneIce" bp_cfg="220101" gamewave="4001001,4001002,4001003" task="4001" sp_cfg_ground="220111" cutscene="bingchuan01_open" exp="126" gold="32" desc="Kill all dinos&#xA;Melee weapons only" limitweapon="1" sp_cfg_sky="220201" hp_cfg_def="220501">
+	<gamelevel id="4001" BGM="BGM_Map02" override="4" BGM_ambience="Amb_Map04_Snowfield" cutscene_ambience="Amb_Glacier_Show" scenename="SceneIce_Dusk" bp_cfg="220101" gamewave="4001001,4001002,4001003" task="4001" sp_cfg_ground="220111" cutscene="bingchuan01_open" exp="126" gold="32" desc="Kill all dinos&#xA;Melee weapons only" limitweapon="1" sp_cfg_sky="220201" hp_cfg_def="220501">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="10"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100022,100031" mincount="4,2" maxcount="6,4"/>
-		<recommend recommendtype="1" recommandid="21" recommandlevel="3"/>
+		<recommend recommendtype="1" recommandid="6" recommandlevel="3"/>
 	</gamelevel>
-	<gamelevel id="4002" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneIce" bp_cfg="220101" gamewave="4002001,4002002,4002003,4002004" task="4002" sp_cfg_ground="220111" exp="162" gold="40" desc="Survive a Horde of Dinosaurs for 2:30 minutes" sp_cfg_sky="220201" hp_cfg_def="220501">
+	<gamelevel id="4002" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneIce_Dusk" bp_cfg="220101" gamewave="4002001,4002002,4002003,4002004" task="4002" sp_cfg_ground="220111" exp="162" gold="40" desc="Survive a Horde of Dinosaurs for 2:30 minutes" sp_cfg_sky="220201" hp_cfg_def="220501">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="10"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100022,100032" mincount="4,2" maxcount="6,4"/>
+		<recommend recommendtype="1" recommandid="14" recommandlevel="3"/>
 	</gamelevel>
 	<gamelevel id="4003" BGM="BGM_Wavedefense" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneIce_Day" bp_cfg="220102" gamewave="4003001,4003002,4003003" task="4003" sp_cfg_ground="220112" tpend_cfg="220401" exp="165" gold="40" desc="Fend off 3 Waves of Dinosaurs" sp_cfg_sky="220201" hp_cfg_def="220501">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="10"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100022,100031" mincount="4,2" maxcount="6,4"/>
+		<recommend recommendtype="1" recommandid="11" recommandlevel="3"/>
 	</gamelevel>
 	<gamelevel id="4004" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneIce_Day" bp_cfg="220102" gamewave="4004001,4004002,4004003" task="4004" sp_cfg_ground="220112" tpbegin_cfg="220302" tpend_cfg="220402" exp="134" gold="32" desc="Snatch and defend two Dino Eggs" sp_cfg_sky="220201" hp_cfg_def="220501">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="10"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100022,800001,100030,100009" mincount="4,2,4,4" maxcount="6,2,6,4"/>
+		<recommend recommendtype="1" recommandid="16" recommandlevel="3"/>
 	</gamelevel>
 	<gamelevel id="4005" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneIce_Day" bp_cfg="220101" gamewave="4005001,4005002,4005003,4005004,4005005,4005006" task="4005" sp_cfg_ground="220111" exp="207" gold="48" desc="Hunt Megaraptor x 1" sp_cfg_sky="220201" hp_cfg_def="220501">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="10"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100014" mincount="1" maxcount="1"/>
+		<recommend recommendtype="1" recommandid="21" recommandlevel="3"/>
 	</gamelevel>
 	<gamelevel id="4006" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneIce_Day" bp_cfg="220101" gamewave="4006001,4006002,4006003,4006004" task="4006" sp_cfg_ground="220111" exp="140" gold="32" desc="Kill all dinos" sp_cfg_sky="220201" hp_cfg_def="220501">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="10"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100024" mincount="4" maxcount="6"/>
+		<recommend recommendtype="1" recommandid="21" recommandlevel="3"/>
 	</gamelevel>
-	<gamelevel id="4007" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneIce" bp_cfg="220101" gamewave="4007001,4007002,4007003,4007004,4007005" task="4007" sp_cfg_ground="220111" exp="176" gold="40" desc="Survive a Horde of Dinosaurs for 2:30 minutes" sp_cfg_sky="220201" hp_cfg_def="220501">
+	<gamelevel id="4007" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneIce_Dusk" bp_cfg="220101" gamewave="4007001,4007002,4007003,4007004,4007005" task="4007" sp_cfg_ground="220111" exp="176" gold="40" desc="Survive a Horde of Dinosaurs for 2:30 minutes" sp_cfg_sky="220201" hp_cfg_def="220501">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="10"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100024" mincount="4" maxcount="6"/>
+		<recommend recommendtype="3" recommandid="402" recommandlevel="1"/>
 	</gamelevel>
-	<gamelevel id="4008" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneIce" bp_cfg="220101" gamewave="4008001,4008002,4008003,4008004" task="4008" sp_cfg_ground="220111" exp="148" gold="32" desc="Kill all dinos" sp_cfg_sky="220201" hp_cfg_def="220501">
+	<gamelevel id="4008" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneIce_Dusk" bp_cfg="220101" gamewave="4008001,4008002,4008003,4008004" task="4008" sp_cfg_ground="220111" exp="148" gold="32" desc="Kill all dinos" sp_cfg_sky="220201" hp_cfg_def="220501">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="10"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100024" mincount="4" maxcount="6"/>
+		<recommend recommendtype="1" recommandid="21" recommandlevel="3"/>
 	</gamelevel>
 	<gamelevel id="4009" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneIce" bp_cfg="220102" gamewave="4009001,4009002,4009003,4009004" task="4009" sp_cfg_ground="220112" exp="150" gold="32" desc="Kill all dinos\nCannon weapons only" sp_cfg_sky="220201" hp_cfg_def="220501" limitweapon="5">
 		<MonsterNumLimit>
@@ -350,95 +357,110 @@
 		<RewardMaterial material="100024,100032" mincount="4,2" maxcount="6,4"/>
 		<recommend recommendtype="1" recommandid="5" recommandlevel="3" islimit="true"/>
 	</gamelevel>
-	<gamelevel id="4010" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneIce_Day" bp_cfg="220101" gamewave="4010001,4010002,4010003,4010004,4010005" task="4010" sp_cfg_ground="220111" exp="231" gold="51" desc="Hunt Spine King x 1" sp_cfg_sky="220201" hp_cfg_def="220501">
+	<gamelevel id="4010" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneIce" bp_cfg="220101" gamewave="4010001,4010002,4010003,4010004,4010005" task="4010" sp_cfg_ground="220111" exp="231" gold="51" desc="Hunt Spine King x 1" sp_cfg_sky="220201" hp_cfg_def="220501">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="10"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100018" mincount="1" maxcount="1"/>
+		<recommend recommendtype="1" recommandid="21" recommandlevel="4"/>
 	</gamelevel>
-	<gamelevel id="5001" cutscene_ambience="Amb_Snowfield_Show" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow" bp_cfg="200101" gamewave="5001001,5001002,5001003,5001004" task="5001" sp_cfg_ground="200111" cutscene="xuedi_open" exp="79" gold="27" desc="Kill all dinos&#xA;Melee weapons only" limitweapon="1">
+	<gamelevel id="5001" cutscene_ambience="Amb_Snowfield_Show" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow_Dusk" bp_cfg="200101" gamewave="5001001,5001002,5001003,5001004" task="5001" sp_cfg_ground="200111" cutscene="xuedi_open" exp="79" gold="27" desc="Kill all dinos&#xA;Melee weapons only" limitweapon="1">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="10"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100024" mincount="4" maxcount="6"/>
+		<recommend recommendtype="1" recommandid="6" recommandlevel="4"/>
 	</gamelevel>
-	<gamelevel id="5002" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow" bp_cfg="200102" gamewave="5002001,5002002,5002003" task="5002" sp_cfg_ground="200112" tpbegin_cfg="200302" tpend_cfg="200402" exp="80" gold="27" desc="Snatch and defend three Dino Eggs">
+	<gamelevel id="5002" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow_Dusk" bp_cfg="200102" gamewave="5002001,5002002,5002003" task="5002" sp_cfg_ground="200112" tpbegin_cfg="200302" tpend_cfg="200402" exp="80" gold="27" desc="Snatch and defend three Dino Eggs">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="10"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100024,800001" mincount="4,3" maxcount="6,3"/>
+		<recommend recommendtype="1" recommandid="16" recommandlevel="3"/>
 	</gamelevel>
 	<gamelevel id="5003" BGM="BGM_Timed" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow" bp_cfg="200101" gamewave="5003001,5003002,5003003,5003004,5003005" task="5003" sp_cfg_ground="200111" exp="81" gold="27" desc="Kill all dinos in under 3:00 minutes">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="24"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100024" mincount="4" maxcount="6"/>
+		<recommend recommendtype="1" recommandid="14" recommandlevel="5"/>
 	</gamelevel>
 	<gamelevel id="5004" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow" bp_cfg="200101" gamewave="5004001,5004002,5004003,5004004" task="5004" sp_cfg_ground="200111" exp="84" gold="27" desc="Kill all dinos">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="20"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100024" mincount="4" maxcount="6"/>
+		<recommend recommendtype="1" recommandid="11" recommandlevel="4"/>
 	</gamelevel>
 	<gamelevel id="5004" override="3,4" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow" bp_cfg="200101" gamewave="5004001,5004002,5004003,5004004" task="5004" sp_cfg_ground="200111" exp="84" gold="27" desc="Kill all dinos&#xA;Flamethrower weapons only" limitweapon="4">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="20"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100024" mincount="4" maxcount="6"/>
+		<recommend recommendtype="1" recommandid="14" recommandlevel="4" islimit="true"/>
 	</gamelevel>
 	<gamelevel id="5005" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow" bp_cfg="200101" gamewave="5005001,5005002,5005003,5005004" task="5005" sp_cfg_ground="200111" exp="85" gold="28" desc="Hunt Spikesaurus x 20">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="10"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="200022" mincount="1" maxcount="1"/>
+		<recommend recommendtype="1" recommandid="5" recommandlevel="5"/>
 	</gamelevel>
 	<gamelevel id="5005" override="3,4" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow" bp_cfg="200101" gamewave="5005001,5005002,5005003,5005004" task="5005" sp_cfg_ground="200111" exp="85" gold="28" desc="Hunt Spikesaurus x 25">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="10"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="200022" mincount="1" maxcount="1"/>
+		<recommend recommendtype="1" recommandid="5" recommandlevel="5"/>
 	</gamelevel>
 	<gamelevel id="5006" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow" bp_cfg="200101" gamewave="5006001,5006002,5006003,5006004" task="5006" sp_cfg_ground="200111" exp="86" gold="28" desc="Survive a Horde of Dinosaurs for 2:30 minutes">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="16"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100024" mincount="4" maxcount="6"/>
+		<recommend recommendtype="1" recommandid="21" recommandlevel="4"/>
 	</gamelevel>
-	<gamelevel id="5007" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow" bp_cfg="200102" gamewave="5007001,5007002,5007003" task="5007" sp_cfg_ground="200112" tpbegin_cfg="200302" tpend_cfg="200402" exp="88" gold="28" desc="Snatch and defend three Dino Eggs">
+	<gamelevel id="5007" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow_Dusk" bp_cfg="200102" gamewave="5007001,5007002,5007003" task="5007" sp_cfg_ground="200112" tpbegin_cfg="200302" tpend_cfg="200402" exp="88" gold="28" desc="Snatch and defend three Dino Eggs">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="16"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100024,800001" mincount="4,3" maxcount="6,3"/>
+		<recommend recommendtype="1" recommandid="16" recommandlevel="5"/>
 	</gamelevel>
-	<gamelevel id="5008" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow" bp_cfg="200101" gamewave="5008001,5008002,5008003,5008004" task="5008" sp_cfg_ground="200111" exp="90" gold="28" desc="Kill all dinos&#xA;Crossbow weapons only" limitweapon="0">
+	<gamelevel id="5008" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow_Dusk" bp_cfg="200101" gamewave="5008001,5008002,5008003,5008004" task="5008" sp_cfg_ground="200111" exp="90" gold="28" desc="Kill all dinos&#xA;Crossbow weapons only" limitweapon="0">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="18"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100024" mincount="4" maxcount="6"/>
+		<recommend recommendtype="1" recommandid="21" recommandlevel="5" islimit="true"/>
 	</gamelevel>
-	<gamelevel id="5009" BGM="BGM_Wavedefense" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow" bp_cfg="200102" gamewave="5009001,5009002,5009003" task="5009" sp_cfg_ground="200112" tpend_cfg="200401" exp="91" gold="28" desc="Fend off 3 Waves of Dinosaurs">
+	<gamelevel id="5009" BGM="BGM_Wavedefense" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow_Night" bp_cfg="200102" gamewave="5009001,5009002,5009003" task="5009" sp_cfg_ground="200112" tpend_cfg="200401" exp="91" gold="28" desc="Fend off 3 Waves of Dinosaurs">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="10"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100024" mincount="4" maxcount="6"/>
+		<recommend recommendtype="1" recommandid="11" recommandlevel="5"/>
 	</gamelevel>
 	<gamelevel id="5010" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow_Night" bp_cfg="200101" gamewave="5010001,5010002,5010003,5010004,5010005,5010006,5010007" task="5010" sp_cfg_ground="200111" exp="93" gold="28" desc="Hunt Triterrortops x 2">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="10"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="200011,200009" mincount="1,1" maxcount="1,1"/>
+		<recommend recommendtype="1" recommandid="21" recommandlevel="5"/>
 	</gamelevel>
 	<gamelevel id="5010" override="0" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow_Night" bp_cfg="200101" gamewave="5010001,5010002,5010003,5010004,5010005" task="5010" sp_cfg_ground="200111" exp="93" gold="28" desc="Hunt Triterrortops x 2">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="10"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="200011,200009" mincount="1,1" maxcount="1,1"/>
+		<recommend recommendtype="1" recommandid="21" recommandlevel="5"/>
     </gamelevel>
     <gamelevel id="5010" override="2,3,4" BGM="BGM_Map02" BGM_ambience="Amb_Map04_Snowfield" scenename="SceneSnow_Night" bp_cfg="200101" gamewave="5010001,5010002,5010003,5010004,5010005,5010006,5010007,5010008" task="5010" sp_cfg_ground="200111" exp="93" gold="28" desc="Hunt Triterrortops x 2">
         <MonsterNumLimit>
             <limit type="1" maxnumber="10"/>
         </MonsterNumLimit>
         <RewardMaterial material="200011,200009" mincount="1,1" maxcount="1,1"/>
+		<recommend recommendtype="1" recommandid="21" recommandlevel="5"/>
 	</gamelevel>
 	<gamelevel id="6001" BGM="BGM_Map02" BGM_ambience="Amb_Map02_WindValley" scenename="SceneGorge" isskyscene="true" nav_plane="225" bp_cfg="10101" gamewave="6001001,6001002" task="6001" sp_cfg_ground="10111" exp="95" gold="29" desc="Survive a Horde of Dinosaurs for 3:00" sp_cfg_sky="10201" hp_cfg_def="10501">
 		<MonsterNumLimit>

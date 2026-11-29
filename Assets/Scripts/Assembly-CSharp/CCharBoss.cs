@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class CCharBoss : CCharMob
 {
-	public const float kBlackTriggerHPRatio = 0.1f;
+	public const float kBlackTriggerHPRatio = 0.15f;
 
 	public class CBodyPart
 	{
@@ -126,7 +126,7 @@ public class CCharBoss : CCharMob
 	public override void InitMob(int nMobID, int nMobLevel)
 	{
 		base.InitMob(nMobID, nMobLevel);
-		if (m_GameScene.CurGameLevelInfo != null && m_GameScene.CurGameLevelInfo.sSceneName == "SceneSnow")
+		if (m_GameScene.CurGameLevelInfo != null && m_GameScene.CurGameLevelInfo.sSceneName.StartsWith("SceneSnow"))
 		{
 			iStepEffectLeft component = m_ModelEntity.GetComponent<iStepEffectLeft>();
 			if (component != null)
