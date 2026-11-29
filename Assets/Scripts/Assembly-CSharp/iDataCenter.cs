@@ -102,6 +102,7 @@ public class iDataCenter
 	protected bool m_bUnLockLevel;
 	protected List<int> m_ltLevelList;
 	protected bool m_bFirstTimePlay;
+	protected float m_fPlayTime;
 	protected Dictionary<int, int> m_dictWorldMonsterKill;
 	protected List<int> m_ltTitle;
 	protected Dictionary<int, int> m_dictKillMonster;
@@ -158,6 +159,18 @@ public class iDataCenter
 	{
 		get { return m_sGameVersion; }
 		set { m_sGameVersion = value; }
+	}
+
+	public float PlayTime
+	{
+		get { return m_fPlayTime; }
+		set { m_fPlayTime = value; }
+	}
+
+	public void AddPlayTime(float seconds)
+	{
+		if (seconds <= 0f) return;
+		m_fPlayTime += seconds;
 	}
 
 	public bool isTutorial
@@ -593,6 +606,7 @@ public class iDataCenter
 		m_ltLevelSaveInfo.Clear();
 		m_bFirstTimePlay = false;
 		m_fSceneProccess = 0f;
+		m_fPlayTime = 0f;
 		m_bTutorial = false;
 		m_nTutorialVillageState = 28;
 		m_bEvaluate = false;
@@ -707,6 +721,7 @@ public class iDataCenter
 		public string gameversion;
 		public int gold;
 		public int crystal;
+		public float playtime;
 		public int stashlevel;
 		public int latestlevel;
 		public int lastlevel;
@@ -786,6 +801,7 @@ public class iDataCenter
 					info.gold = data.gold;
 					info.crystals = data.crystal;
 					info.mapProgress = data.proccess;
+					info.playTime = data.playtime;
 					int charID = data.character.select;
 					iCharacterCenter charCenter = iGameApp.GetInstance().m_GameData.GetCharacterCenter();
 					CCharacterInfo charInfo = charCenter?.Get(charID);
@@ -829,6 +845,7 @@ public class iDataCenter
 		public int gold;
 		public int crystals;
 		public int difficulty;
+		public float playTime;
 	}
 
 	[Serializable]
@@ -1286,6 +1303,7 @@ public class iDataCenter
 		data.gameversion = m_sGameVersion;
 		data.gold = m_nGold.Get();
 		data.crystal = m_nCrystal.Get();
+		data.playtime = m_fPlayTime;
 		data.stashlevel = m_nStashLevel.Get();
 		data.latestlevel = m_nLatestLevel;
 		data.lastlevel = m_nLastLevel;
@@ -1532,6 +1550,7 @@ public class iDataCenter
 		}
 		m_nGold.Set(data.gold);
 		m_nCrystal.Set(data.crystal);
+		m_fPlayTime = data.playtime;
 		m_nStashLevel.Set(data.stashlevel);
 		m_nLatestLevel = data.latestlevel;
 		m_nLastLevel = data.lastlevel;

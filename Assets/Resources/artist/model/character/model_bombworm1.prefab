@@ -113,6 +113,9 @@ MonoBehaviour:
   m_fReadyToBlackLife: 0
   m_TargetBuilding: {fileID: 0}
   m_NetAnim: 0
+  m_fHealBasePct: 0
+  m_fHealMaxPct: 0
+  m_fHealTickInterval: 1
 --- !u!1 &1066481503314964
 GameObject:
   m_ObjectHideFlags: 0
@@ -947,7 +950,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ded30e9d647564005afc163400a3542f, type: 2}
+  - {fileID: 2100000, guid: c4da07611de052a789672377a972bd72, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

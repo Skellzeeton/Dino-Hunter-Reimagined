@@ -1486,6 +1486,7 @@ public class iGameSceneBase
 		{
 			//Screen.lockCursor = false;
 		}
+		iGameApp.GetInstance().SaveData();
 	}
 
 	public virtual void ReviveGame()
@@ -1560,10 +1561,27 @@ public class iGameSceneBase
 		iGameApp.GetInstance().SaveData();
 	}
 
+	private bool IsPlayTimeActive()
+	{
+		switch (m_Status)
+		{
+			case kGameStatus.GameBegin:
+			case kGameStatus.Gameing:
+			case kGameStatus.CutScene:
+				return true;
+			default:
+				return false;
+		}
+	}
+
 	public virtual void Update(float deltaTime)
 	{
 		EnforceTimeScale();
 		UpdateTempSoundPool();
+		if (m_DataCenter != null && IsPlayTimeActive())
+		{
+			m_DataCenter.AddPlayTime(deltaTime);
+		}
 		if (m_Input != null)
 		{
 			m_Input.Update(deltaTime);
@@ -1612,10 +1630,6 @@ public class iGameSceneBase
 		{
 			m_Input.LateUpdate(deltaTime);
 		}
-	}
-
-	protected virtual void UpdateStatus_Movie(float deltaTime)
-	{
 	}
 
 	protected virtual void UpdateStatus_GameBegin(float deltaTime)
