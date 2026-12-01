@@ -10,6 +10,7 @@
 - Tons of new and old content/features added
 
 - Multi-save system and difficulties
+*(Difficulties are Easy, Normal, Hard, Elite, and Nightmare. Recommended to start on Easy or Normal for new players, but Hard for those who want a challenge. Elite and Nightmare are not beginner or casual friendly.)*
 
 - Completely overhauled graphics and improved visual variety significantly
 
