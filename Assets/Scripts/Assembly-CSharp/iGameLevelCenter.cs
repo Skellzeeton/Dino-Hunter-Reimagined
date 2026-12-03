@@ -410,4 +410,20 @@ public class iGameLevelCenter : iBaseCenter
 			num += value.GetLevelCount();
 		return num;
 	}
+
+	public string GetLevelDisplayName(int levelID)
+	{
+		var groups = GetDataGroup();
+		if (groups == null) return string.Empty;
+		foreach (var group in groups.Values)
+		{
+			if (group == null || group.ltLevelList == null) continue;
+			for (int i = 0; i < group.ltLevelList.Count; i++)
+			{
+				if (group.ltLevelList[i] == levelID)
+					return string.Format("S{0}. LV. {1}", group.nID, i + 1);
+			}
+		}
+		return string.Empty;
+	}
 }

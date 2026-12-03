@@ -46,7 +46,6 @@ public class PopupWeaponUpdate : MonoBehaviour
 		if (gameData == null) return;
 		iDataCenter dataCenter = gameData.GetDataCenter();
 		if (dataCenter == null) return;
-
 		GoodsNeedItemBuy[] buyButtons = GetComponentsInChildren<GoodsNeedItemBuy>(true);
 		foreach (GoodsNeedItemBuy btn in buyButtons)
 		{
@@ -57,7 +56,9 @@ public class PopupWeaponUpdate : MonoBehaviour
 				continue;
 			}
 			int matID = levelInfo.m_ltGoodsNeed[btn.m_nIndex].m_nID;
-			btn.SetLocked(!dataCenter.IsMaterialUnlockedForPurchase(matID));
+			int requiredLevel = dataCenter.GetFirstLevelForMaterial(matID);
+			bool locked = !dataCenter.IsMaterialUnlockedForPurchase(matID);
+			btn.SetLocked(locked, requiredLevel);
 		}
 	}
 

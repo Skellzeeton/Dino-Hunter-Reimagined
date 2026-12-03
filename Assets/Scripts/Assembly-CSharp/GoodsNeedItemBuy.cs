@@ -8,6 +8,8 @@ public class GoodsNeedItemBuy : MonoBehaviour
 	public TUIMeshSprite img_price_unit_normal;
 	public TUIMeshSprite img_price_unit_press;
 	public GameObject img_lock;
+	public TUILabel label_lock_requirement;
+
 	private Vector3 m_position = Vector3.zero;
 	private string gold_texture = "title_jingbi";
 	private string crystal_texture = "title_shuijing";
@@ -23,6 +25,7 @@ public class GoodsNeedItemBuy : MonoBehaviour
 		base.gameObject.transform.localPosition = m_position;
 		m_bLocked = false;
 		SetVisualLocked(false);
+		SetRequirementText(-1);
 		label_price_normal.Text = price.price.ToString();
 		label_price_press.Text = "...";
 		if (price.unit_type == UnitType.Gold)
@@ -37,15 +40,46 @@ public class GoodsNeedItemBuy : MonoBehaviour
 		}
 	}
 
-	public void SetLocked(bool locked)
+	public void SetLocked(bool locked, int requiredLevelID = -1)
 	{
 		m_bLocked = locked;
 		SetVisualLocked(locked);
+		if (locked)
+			SetRequirementText(requiredLevelID);
+		else
+			SetRequirementText(-1);
 	}
 
 	public bool IsLocked()
 	{
 		return m_bLocked;
+	}
+
+	private void SetRequirementText(int requiredLevelID)
+	{
+		if (label_lock_requirement == null) return;
+		if (!m_bLocked || requiredLevelID <= 0)
+		{
+			label_lock_requirement.Text = string.Empty;
+			label_lock_requirement.gameObject.SetActive(false);
+			return;
+		}
+		string displayName = string.Empty;
+		var gameData = iGameApp.GetInstance() != null ? iGameApp.GetInstance().m_GameData : null;
+		if (gameData != null)
+		{
+			var levelCenter = gameData.GetGameLevelCenter();
+			if (levelCenter != null)
+				displayName = levelCenter.GetLevelDisplayName(requiredLevelID);
+		}
+		if (string.IsNullOrEmpty(displayName))
+		{
+			label_lock_requirement.Text = string.Empty;
+			label_lock_requirement.gameObject.SetActive(false);
+			return;
+		}
+		label_lock_requirement.Text = "Pass " + displayName + " to buy";
+		label_lock_requirement.gameObject.SetActive(true);
 	}
 
 	private void SetVisualLocked(bool locked)
@@ -65,6 +99,11 @@ public class GoodsNeedItemBuy : MonoBehaviour
 		img_price_unit_normal.texture = string.Empty;
 		img_price_unit_press.texture = string.Empty;
 		if (img_lock != null) img_lock.SetActive(false);
+		if (label_lock_requirement != null)
+		{
+			label_lock_requirement.Text = string.Empty;
+			label_lock_requirement.gameObject.SetActive(false);
+		}
 		base.gameObject.transform.localPosition = m_position + new Vector3(0f, -1000f, 0f);
 	}
 }
