@@ -2393,6 +2393,71 @@
 				}
 				global::EventCenter.EventCenter.Instance.Publish(this, new TUIEvent.BackEvent_SceneStash(m_event.GetEventName(), success));
 			}
+			else if (m_event.GetEventName() == TUIEvent.SceneStashEventType.TUIEvent_BuyGoods)
+			{
+				iGameData gameData = iGameApp.GetInstance().m_GameData;
+				if (gameData == null) return;
+				iDataCenter dataCenter = gameData.GetDataCenter();
+				if (dataCenter == null) return;
+				int materialID = m_event.GetWParam();
+				int buyCount = m_event.GetRparam();
+				if (buyCount <= 0)
+				{
+					global::EventCenter.EventCenter.Instance.Publish(this, new TUIEvent.BackEvent_SceneStash(m_event.GetEventName(), false));
+					return;
+				}
+				CItemInfoLevel itemInfo = gameData.GetItemInfo(materialID, 1);
+				if (itemInfo == null || itemInfo.nType != 3)
+				{
+					global::EventCenter.EventCenter.Instance.Publish(this, new TUIEvent.BackEvent_SceneStash(m_event.GetEventName(), false));
+					return;
+				}
+				if (!dataCenter.IsMaterialUnlockedForPurchase(materialID))
+				{
+					Debug.LogWarning("[SceneStash] Rejected purchase of locked material " + materialID);
+					global::EventCenter.EventCenter.Instance.Publish(this, new TUIEvent.BackEvent_SceneStash(m_event.GetEventName(), false));
+					return;
+				}
+				int room = dataCenter.CheckStashVolume(buyCount);
+				if (room < buyCount)
+				{
+					global::EventCenter.EventCenter.Instance.Publish(this, new TUIEvent.BackEvent_SceneStash(m_event.GetEventName(), false));
+					return;
+				}
+				if (itemInfo.isCrystalPurchase)
+				{
+					int cost = itemInfo.nPurchasePrice * buyCount;
+					if (dataCenter.Crystal < cost)
+					{
+						global::EventCenter.EventCenter.Instance.Publish(this,
+								new TUIEvent.BackEvent_SceneStash(m_event.GetEventName(), false,
+										BackEventFalseType.NoCrystalEnough, cost - dataCenter.Crystal));
+						return;
+					}
+					dataCenter.AddCrystal(-Mathf.Abs(cost));
+					CAchievementManager.GetInstance().AddAchievement(13);
+					CTrinitiCollectManager.GetInstance().SendConsumeCrystal(cost, "exchange", materialID, buyCount);
+				}
+				else
+				{
+					int cost = itemInfo.nPurchasePrice * buyCount;
+					if (dataCenter.Gold < cost)
+					{
+						global::EventCenter.EventCenter.Instance.Publish(this,
+								new TUIEvent.BackEvent_SceneStash(m_event.GetEventName(), false,
+										BackEventFalseType.NoGoldEnough, cost - dataCenter.Gold));
+						return;
+					}
+					dataCenter.AddGold(-Mathf.Abs(cost));
+					CTrinitiCollectManager.GetInstance().SendConsumeGold(cost, "exchange", materialID, buyCount);
+					CFlurryManager.GetInstance().ConsumeGold(CFlurryManager.kConsumeType.Material);
+				}
+				dataCenter.AddMaterialNum(materialID, buyCount);
+				CAchievementManager.GetInstance().AddAchievement(14, new object[1] { buyCount });
+				dataCenter.Save();
+				iServerSaveData.GetInstance().UploadImmidately();
+				global::EventCenter.EventCenter.Instance.Publish(this, new TUIEvent.BackEvent_SceneStash(m_event.GetEventName(), true, materialID, buyCount));
+			}
 			else if (m_event.GetEventName() == TUIEvent.SceneStashEventType.TUIEvent_SellGoods)
 			{
 				iGameData gameData4 = iGameApp.GetInstance().m_GameData;

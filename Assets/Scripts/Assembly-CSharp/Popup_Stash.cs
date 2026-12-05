@@ -13,9 +13,13 @@ public class Popup_Stash : MonoBehaviour
 
 	public TUILabel label_name;
 
+	public TUILabel label_lock_reason;
+
 	public TUILabel label_price;
 
 	public TUIMeshSprite img_price;
+
+	public Buy_Stash go_buy;
 
 	public Sell_Stash go_sell;
 
@@ -24,6 +28,8 @@ public class Popup_Stash : MonoBehaviour
 	public TUIButtonClick btn_add;
 
 	public Btn_Search_Sell btn_sell;
+
+	public Btn_Search_Sell btn_buy_mat;
 
 	public TUIButtonClick btn_sell_mat;
 
@@ -44,7 +50,6 @@ public class Popup_Stash : MonoBehaviour
 	public PopupGoldToCrystal popup_gold_to_crystal;
 
 	public PopupCrystalNoEnough popup_crystal_no_enough;
-
 
 	private void Start()
 	{
@@ -81,6 +86,39 @@ public class Popup_Stash : MonoBehaviour
 	public void CloseCapacityAdd()
 	{
 		go_capacity_add.transform.localPosition = new Vector3(0f, -1000f, go_capacity_add.transform.localPosition.z);
+	}
+
+	public void ShowBuy()
+	{
+		if (stash_info == null || goods_control == null)
+		{
+			Debug.LogWarning("error!");
+			return;
+		}
+		TUIGoodsInfo info = goods_control.GetGoodsInfo();
+		if (info == null) return;
+		iGameData gameData = iGameApp.GetInstance().m_GameData;
+		if (gameData == null) return;
+		iDataCenter dataCenter = gameData.GetDataCenter();
+		if (dataCenter == null) return;
+		if (!dataCenter.IsMaterialUnlockedForPurchase(info.id)) return;
+		CItemInfoLevel itemInfo = gameData.GetItemInfo(info.id, 1);
+		if (itemInfo == null) return;
+		TUIPriceInfo buyPrice = new TUIPriceInfo(
+				itemInfo.nPurchasePrice,
+				itemInfo.isCrystalPurchase ? UnitType.Crystal : UnitType.Gold);
+		int maxBuyable = CalcMaxBuyable(buyPrice, dataCenter);
+		if (maxBuyable < 1) return;
+		go_buy.SetParam(maxBuyable, buyPrice);
+		go_buy.transform.localPosition = new Vector3(0f, 0f, go_buy.transform.localPosition.z);
+		go_buy.GetComponent<Animation>().Play();
+	}
+
+	public void HideBuy()
+	{
+		go_buy.transform.localPosition = new Vector3(0f, -2000f, go_buy.transform.localPosition.z);
+		go_buy.SetParamNull();
+		RefreshBuyBtnState();
 	}
 
 	public void ShowSell()
@@ -249,6 +287,21 @@ public class Popup_Stash : MonoBehaviour
 		img_price.texture = string.Empty;
 	}
 
+	public int GetBuyCount()
+	{
+		return go_buy.GetCountNow();
+	}
+
+	public void SetBuyParamPlus(int m_plus)
+	{
+		go_buy.SetCountPlus(m_plus);
+	}
+
+	public void SetBuyParamSubstract(int m_sub)
+	{
+		go_buy.SetCountSubstract(m_sub);
+	}
+
 	public void SetSellParam(int m_count, TUIPriceInfo m_price)
 	{
 		go_sell.SetParam(m_count, m_price);
@@ -302,6 +355,7 @@ public class Popup_Stash : MonoBehaviour
 					if (btn_select_all != null)
 						btn_select_all.gameObject.SetActive(showSelectAll);
 					SetSellButtonLayout(showSelectAll);
+					RefreshBuyBtnState();
 				}
 				else
 				{
@@ -311,6 +365,7 @@ public class Popup_Stash : MonoBehaviour
 					if (btn_select_all != null)
 						btn_select_all.gameObject.SetActive(false);
 					SetSellButtonLayout(false);
+					RefreshBuyBtnState();
 				}
 			}
 		}
@@ -323,6 +378,93 @@ public class Popup_Stash : MonoBehaviour
 			if (btn_select_all != null)
 				btn_select_all.gameObject.SetActive(false);
 			SetSellButtonLayout(false);
+		}
+	}
+
+	public void UpdateBuyGoods(bool m_open_sfx)
+	{
+		if (go_buy == null || goods_control == null || stash_info == null) return;
+		int totalPrice = go_buy.GetTotalPrice();
+		UnitType unitType = go_buy.GetUnitType();
+		int num = 0;
+		switch (unitType)
+		{
+			case UnitType.Gold:
+				num = top_bar.GetGoldValue();
+				num -= totalPrice;
+				top_bar.SetGoldValue(num);
+				if (m_open_sfx) CUISound.GetInstance().Play("UI_Trade");
+				break;
+			case UnitType.Crystal:
+				num = top_bar.GetCrystalValue();
+				num -= totalPrice;
+				top_bar.SetCrystalValue(num);
+				if (m_open_sfx) CUISound.GetInstance().Play("UI_Crystal");
+				break;
+		}
+		TUIGoodsInfo goodsInfo = goods_control.GetGoodsInfo();
+		if (goodsInfo == null) return;
+		int newCount = goodsInfo.count + GetBuyCount();
+		goods_control.SetSellInfo(newCount);
+		if (newCount > 0)
+		{
+			SetPriceText(goodsInfo.name, goodsInfo.price_info);
+			SetSellParam(newCount, goodsInfo.price_info);
+			SetSellBtnEnableEx(true);
+			bool showSelectAll = newCount >= 3;
+			if (btn_select_all != null) btn_select_all.gameObject.SetActive(showSelectAll);
+			SetSellButtonLayout(showSelectAll);
+		}
+		int nowCapacity = stash_info.GetNowCapacity();
+		int max_capacity = stash_info.GetStashLevelInfo().max_capacity;
+		SetCapacityInfo(nowCapacity, max_capacity);
+	}
+
+	public void RefreshBuyBtnState() {
+		if (btn_buy_mat == null) return;
+		bool showLockReason = false;
+		string lockReason = string.Empty;
+		if (goods_control == null || goods_control.GetGoodsInfo() == null)
+		{
+			btn_buy_mat.SetStateDisable();
+		}
+		else
+		{
+			TUIGoodsInfo info = goods_control.GetGoodsInfo();
+			if (info == null)
+			{
+				btn_buy_mat.SetStateDisable();
+			}
+			else
+			{
+				iGameData gameData = iGameApp.GetInstance().m_GameData;
+				iDataCenter dataCenter = gameData != null ? gameData.GetDataCenter() : null;
+				if (dataCenter != null && dataCenter.IsMaterialUnlockedForPurchase(info.id))
+				{
+					btn_buy_mat.SetStateNormal();
+				}
+				else
+				{
+					btn_buy_mat.SetStateDisable();
+					showLockReason = true;
+					int levelID = dataCenter != null ? dataCenter.GetFirstLevelForMaterial(info.id) : -1;
+					if (levelID > 0 && gameData != null)
+					{
+						var levelCenter = gameData.GetGameLevelCenter();
+						if (levelCenter != null)
+						{
+							string display = levelCenter.GetLevelDisplayName(levelID);
+							if (!string.IsNullOrEmpty(display))
+								lockReason = display;
+						}
+					}
+				}
+			}
+		}
+		if (label_lock_reason != null)
+		{
+			label_lock_reason.Text = lockReason;
+			label_lock_reason.gameObject.SetActive(showLockReason && !string.IsNullOrEmpty(lockReason));
 		}
 	}
 
@@ -413,6 +555,17 @@ public class Popup_Stash : MonoBehaviour
 		}
 	}
 
+	private int CalcMaxBuyable(TUIPriceInfo buyPrice, iDataCenter dataCenter)
+	{
+		int room = dataCenter.CheckStashVolume(999999);
+		if (room < 1) return 0;
+		int price = buyPrice.price;
+		if (price <= 0) price = 1;
+		int affordable = (buyPrice.unit_type == UnitType.Gold)
+		? dataCenter.Gold / price
+		: dataCenter.Crystal / price;
+		return Mathf.Min(room, affordable);
+	}
 
 	public void SetTopBarInfo(TUIPlayerInfo m_info)
 	{

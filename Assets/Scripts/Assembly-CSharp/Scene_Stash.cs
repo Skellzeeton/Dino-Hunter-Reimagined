@@ -21,6 +21,14 @@ public class Scene_Stash : MonoBehaviour
 
 	private float m_click_time_gap;
 
+	private bool m_buy_plus_down;
+
+	private bool m_buy_substract_down;
+
+	private float m_buy_click_time_gap;
+
+	private int m_buy_plus_substract_change;
+
 	private bool m_plus_down;
 
 	private bool m_substract_down;
@@ -28,6 +36,8 @@ public class Scene_Stash : MonoBehaviour
 	private int m_plus_substract_change;
 
 	private bool m_have_play_count;
+
+	private bool m_have_play_count_buy;
 
 	private bool sfx_open_now = true;
 
@@ -70,6 +80,7 @@ public class Scene_Stash : MonoBehaviour
 			}
 		}
 		UpdateSellButton();
+		UpdateBuyButtons();
 	}
 
 	private void OnDestroy()
@@ -130,6 +141,39 @@ public class Scene_Stash : MonoBehaviour
 				AndroidReturnPlugin.instance.SetCurFunc(TUIEvent_CloseCrystalNoEnough);
 				break;
 			}
+			}
+		}
+		else if (m_event.GetEventName() == TUIEvent.SceneStashEventType.TUIEvent_BuyGoods)
+		{
+			if (m_event.GetControlSuccess())
+			{
+				popup_stash.UpdateBuyGoods(sfx_open_now);
+				popup_stash.HideBuy();
+				AndroidReturnPlugin.instance.ClearFunc(TUIEvent_CloseBuy);
+			}
+			else
+			{
+				switch (m_event.GetFalseType())
+				{
+					case BackEventFalseType.NoGoldEnough:
+					{
+						int wparam2 = m_event.GetWparam();
+						int crystal = 0;
+						TUIMappingInfo.GoldToCrystal goldToCrystalFunc = TUIMappingInfo.Instance().GetGoldToCrystalFunc();
+						if (goldToCrystalFunc != null)
+							crystal = goldToCrystalFunc(wparam2);
+						popup_stash.ShowPopupGoldToCrystal(wparam2, crystal);
+						AndroidReturnPlugin.instance.SetCurFunc(TUIEvent_CloseGoldToCrystal);
+						break;
+					}
+					case BackEventFalseType.NoCrystalEnough:
+					{
+						int wparam = m_event.GetWparam();
+						popup_stash.ShowPopupCrystalNoEnough(wparam);
+						AndroidReturnPlugin.instance.SetCurFunc(TUIEvent_CloseCrystalNoEnough);
+						break;
+					}
+				}
 			}
 		}
 		else if (m_event.GetEventName() == TUIEvent.SceneStashEventType.TUIEvent_SellGoods)
@@ -286,6 +330,22 @@ public class Scene_Stash : MonoBehaviour
 		}
 	}
 
+	public void TUIEvent_OpenBuy(TUIControl control, int event_type, float wparam, float lparam, object data)
+	{
+		if (event_type == 3)
+		{
+			if (sfx_open_now) CUISound.GetInstance().Play("UI_Button");
+			if (popup_stash == null) return;
+			Btn_Select_Stash gc = popup_stash.GetGoodsControl();
+			if (gc == null || gc.GetGoodsInfo() == null) return;
+			var dc = iGameApp.GetInstance().m_GameData != null
+			? iGameApp.GetInstance().m_GameData.GetDataCenter() : null;
+			if (dc == null || !dc.IsMaterialUnlockedForPurchase(gc.GetGoodsInfo().id)) return;
+			popup_stash.ShowBuy();
+			AndroidReturnPlugin.instance.SetCurFunc(TUIEvent_CloseBuy);
+		}
+	}
+
 	public void TUIEvent_OpenSell(TUIControl control, int event_type, float wparam, float lparam, object data)
 	{
 		if (event_type == 3)
@@ -296,6 +356,54 @@ public class Scene_Stash : MonoBehaviour
 			}
 			popup_stash.ShowSell();
 			AndroidReturnPlugin.instance.SetCurFunc(TUIEvent_CloseSell);
+		}
+	}
+
+	public void TUIEvent_BuyPlus(TUIControl control, int event_type, float wparam, float lparam, object data)
+	{
+		switch (event_type)
+		{
+			case 3:
+				if (m_buy_plus_substract_change <= 1 && sfx_open_now)
+					CUISound.GetInstance().Play("UI_Click");
+				m_buy_plus_down = false;
+				m_buy_click_time_gap = 0.1f;
+				popup_stash.SetBuyParamPlus(1);
+				break;
+			case 1:
+				m_buy_plus_down = true;
+				break;
+			case 2:
+				CUISound.GetInstance().Stop("UI_Count");
+				m_buy_plus_down = false;
+				m_buy_click_time_gap = 0.1f;
+				m_buy_plus_substract_change = 0;
+				m_have_play_count_buy = false;
+				break;
+		}
+	}
+
+	public void TUIEvent_BuySubstract(TUIControl control, int event_type, float wparam, float lparam, object data)
+	{
+		switch (event_type)
+		{
+			case 3:
+				m_buy_substract_down = false;
+				m_buy_click_time_gap = 0.1f;
+				popup_stash.SetBuyParamSubstract(1);
+				if (m_buy_plus_substract_change <= 1 && sfx_open_now)
+					CUISound.GetInstance().Play("UI_Click");
+				break;
+			case 1:
+				m_buy_substract_down = true;
+				break;
+			case 2:
+				CUISound.GetInstance().Stop("UI_Count");
+				m_buy_substract_down = false;
+				m_buy_click_time_gap = 0.1f;
+				m_buy_plus_substract_change = 0;
+				m_have_play_count_buy = false;
+				break;
 		}
 	}
 
@@ -351,7 +459,34 @@ public class Scene_Stash : MonoBehaviour
 		}
 	}
 
-	public void TUIEvent_Sell(TUIControl control, int event_type, float wparam, float lparam, object data)
+	public void TUIEvent_Buy(TUIControl control, int event_type, float wparam, float lparam, object data)
+	{
+		if (event_type == 3)
+		{
+			if (sfx_open_now) CUISound.GetInstance().Play("UI_Button");
+			Btn_Select_Stash gc = popup_stash.GetGoodsControl();
+			if (gc == null || gc.GetGoodsInfo() == null)
+			{
+				Debug.LogWarning("error! no goods control!");
+				return;
+			}
+			int id = gc.GetGoodsInfo().id;
+			int quality = (int)gc.GetGoodsInfo().quality;
+			int buyCount = popup_stash.GetBuyCount();
+			global::EventCenter.EventCenter.Instance.Publish(this, new TUIEvent.SendEvent_SceneStash(TUIEvent.SceneStashEventType.TUIEvent_BuyGoods, id, quality, buyCount));
+		}
+	}
+
+	public void TUIEvent_CloseBuy(TUIControl control, int event_type, float wparam, float lparam, object data) {
+		if (event_type == 3)
+		{
+			if (sfx_open_now) CUISound.GetInstance().Play("UI_Cancle");
+			popup_stash.HideBuy();
+			AndroidReturnPlugin.instance.ClearFunc(TUIEvent_CloseBuy);
+		}
+	}
+
+		public void TUIEvent_Sell(TUIControl control, int event_type, float wparam, float lparam, object data)
 	{
 		if (event_type == 3)
 		{
@@ -500,6 +635,35 @@ public class Scene_Stash : MonoBehaviour
 				CUISound.GetInstance().Play("UI_Button");
 			}
 			global::EventCenter.EventCenter.Instance.Publish(this, new TUIEvent.SendEvent_SceneStash(TUIEvent.SceneStashEventType.TUIEvent_EnterIAPCrystalNoEnough));
+		}
+	}
+
+	private void UpdateBuyButtons()
+	{
+		if (m_buy_plus_down)
+		{
+			m_buy_click_time_gap -= Time.deltaTime;
+			if (m_buy_click_time_gap <= 0f)
+			{
+				m_buy_click_time_gap = 0.1f;
+				popup_stash.SetBuyParamPlus(1);
+				m_buy_plus_substract_change++;
+			}
+		}
+		if (m_buy_substract_down)
+		{
+			m_buy_click_time_gap -= Time.deltaTime;
+			if (m_buy_click_time_gap <= 0f)
+			{
+				m_buy_click_time_gap = 0.1f;
+				popup_stash.SetBuyParamSubstract(1);
+				m_buy_plus_substract_change++;
+			}
+		}
+		if (m_buy_plus_substract_change > 1 && sfx_open_now && !m_have_play_count_buy)
+		{
+			m_have_play_count_buy = true;
+			CUISound.GetInstance().Play("UI_Count");
 		}
 	}
 

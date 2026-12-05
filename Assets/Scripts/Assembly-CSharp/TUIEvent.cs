@@ -108,6 +108,7 @@ public class TUIEvent
 		TUIEvent_OptionInfo,
 		TUIEvent_StashInfo,
 		TUIEvent_AddCapacity,
+		TUIEvent_BuyGoods,
 		TUIEvent_SellGoods,
 		TUIEvent_Back,
 		TUIEvent_SearchGoodsDrop,
