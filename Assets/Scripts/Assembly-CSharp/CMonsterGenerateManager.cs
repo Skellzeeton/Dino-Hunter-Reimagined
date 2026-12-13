@@ -115,7 +115,6 @@ public class CMonsterGenerateManager
     {
         if (ltParam.Count < 1)
             return true;
-
         int num = (int)ltParam[0];
         WaveInfo waveInfo = m_GameData.GetWaveInfo(num);
         if (waveInfo == null)
@@ -128,8 +127,7 @@ public class CMonsterGenerateManager
             if (pathWalkerManager != null)
             {
                 List<int> list = new List<int>();
-                foreach (WaveMobInfo item in waveInfo.m_ltWaveMobInfo)
-                {
+                foreach (WaveMobInfo item in waveInfo.m_ltWaveMobInfo) {
                     if (item.nStartPoint == 0)
                     {
                         list.Clear();
@@ -138,24 +136,21 @@ public class CMonsterGenerateManager
                     if (!list.Contains(item.nStartPoint))
                         list.Add(item.nStartPoint);
                 }
-
                 CStartPointManager sPManagerGround = m_GameScene.GetSPManagerGround();
                 CStartPointManager tPManagerEnd = m_GameScene.GetTPManagerEnd();
                 if (sPManagerGround != null && tPManagerEnd != null)
                 {
                     var data = sPManagerGround.GetData();
                     var data2 = tPManagerEnd.GetData();
-                    foreach (var item3 in data)
-                    {
+                    foreach (var item3 in data) {
                         if (list.Count > 0 && !list.Contains(item3.Key))
                             continue;
-
-                        foreach (var value in data2.Values)
-                        {
+                        foreach (var value in data2.Values) {
                             List<Vector3> navMeshPath = m_GameScene.GetNavMeshPath(item3.Value.v3Pos, value.v3Pos);
                             if (navMeshPath.Count > 0)
                             {
-                                pathWalkerManager.Go(waveInfo.nID, navMeshPath);
+                                float waveDelay = waveInfo.m_fDelayTime;
+                                pathWalkerManager.Go(waveInfo.nID, navMeshPath, waveDelay);
                             }
                         }
                     }

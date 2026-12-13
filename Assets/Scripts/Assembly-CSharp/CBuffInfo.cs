@@ -30,11 +30,11 @@ public class CBuffInfo
 
 	public CBuffInfo()
 	{
-		arrEffHold = new int[2];
-		arrEffAdd = new int[2];
-		arrEffDel = new int[2];
-		arrFunc = new int[3];
-		arrValueX = new int[3];
-		arrValueY = new int[3];
+		arrEffHold = new int[10];
+		arrEffAdd = new int[10];
+		arrEffDel = new int[10];
+		arrFunc = new int[10];
+		arrValueX = new int[10];
+		arrValueY = new int[10];
 	}
 }

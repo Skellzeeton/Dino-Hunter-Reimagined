@@ -1396,8 +1396,8 @@ public class CCharMob : CCharBase {
 		{ 0, new DifficultyModifiers(0.95f, 0.9f, 0.85f, 0.95f) },
 		{ 1, DifficultyModifiers.Neutral },
 		{ 2, new DifficultyModifiers(1.05f, 1.10f, 1.2f, 1.05f) },
-		{ 3, new DifficultyModifiers(1.1f, 1.15f, 1.35f, 1.05f) },
-		{ 4, new DifficultyModifiers(1.15f, 1.25f, 1.5f, 1.075f) },
+		{ 3, new DifficultyModifiers(1.1f, 1.20f, 1.4f, 1.075f) },
+		{ 4, new DifficultyModifiers(1.15f, 1.30f, 1.6f, 1.1f) },
 	};
 
 	public void ApplyDifficultyBuffs(iDataCenter dc) {

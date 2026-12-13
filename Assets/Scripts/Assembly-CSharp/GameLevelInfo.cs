@@ -10,6 +10,8 @@ public class GameLevelInfo
 
 	public bool bIsSkyScene;
 
+	public bool bHasRoadSign;
+
 	public string sLevelName = string.Empty;
 
 	public string sLevelDesc = string.Empty;

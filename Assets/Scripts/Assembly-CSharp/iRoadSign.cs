@@ -43,6 +43,10 @@ public class iRoadSign : MonoBehaviour
         {
             return;
         }
+        if (IsGamePaused())
+        {
+            return;
+        }
         m_fRate += m_fSpeed * Time.deltaTime;
         Color color = Color.Lerp(m_SrcColor, m_DstColor, m_fRate);
         for (int i = 0; i < m_arrMeshColor.Length; i++)
@@ -88,5 +92,35 @@ public class iRoadSign : MonoBehaviour
                 m_Renderer.enabled = true;
             }
         }
+    }
+
+    public void ResetForReuse()
+    {
+        m_bActive = false;
+        m_nStep = 0;
+        m_fRate = 0f;
+        if (m_Renderer != null)
+        {
+            m_Renderer.enabled = false;
+        }
+        if (m_MeshFilter != null && m_arrMeshColor != null)
+        {
+            for (int i = 0; i < m_arrMeshColor.Length; i++)
+            {
+                m_arrMeshColor[i].a = 0f;
+            }
+            m_MeshFilter.mesh.colors = m_arrMeshColor;
+        }
+    }
+
+    public bool IsPlaying()
+    {
+        return m_bActive;
+    }
+
+    private static bool IsGamePaused()
+    {
+        var scene = iGameApp.GetInstance()?.m_GameScene;
+        return scene != null && scene.isPause;
     }
 }

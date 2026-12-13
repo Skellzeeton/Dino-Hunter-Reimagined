@@ -452,6 +452,10 @@ public class iGameSceneBase
 
 	public void InitializeGameLevel(int nLevel)
 	{
+		if (m_PathWalkerManager != null)
+		{
+			m_PathWalkerManager.Reset();
+		}
 		m_curGameLevelInfo = m_GameData.GetGameLevelInfo(nLevel);
 		if (m_curGameLevelInfo == null)
 		{
@@ -2857,10 +2861,6 @@ public class iGameSceneBase
 		}
 	}
 
-	public void OnAttackMsg(int uid_atk, int uid_def, int skillid)
-	{
-	}
-
 	public bool WorldToScreenPoint(Vector3 v3WorldPos, ref Vector2 v2ScreenPos)
 	{
 		v3WorldPos = Camera.main.WorldToScreenPoint(v3WorldPos);
@@ -2917,6 +2917,14 @@ public class iGameSceneBase
 	public CPathWalkerManager GetPathWalkerManager()
 	{
 		return m_PathWalkerManager;
+	}
+
+	public void CloseRoadSignSpawnsForWave(int nWaveID)
+	{
+		if (m_PathWalkerManager != null)
+		{
+			m_PathWalkerManager.CloseNewSpawns(nWaveID);
+		}
 	}
 
 	public void SetUserUID(int nUID)

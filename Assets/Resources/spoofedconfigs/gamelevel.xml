@@ -77,14 +77,14 @@
         <RewardMaterial material="100010,100021,100035" mincount="5,4,2" maxcount="7,5,3"/>
         <recommend recommendtype="1" recommandid="3" recommandlevel="1"/>
     </gamelevel>
-    <gamelevel id="1009" override="2,3" BGM="BGM_Timed" BGM_ambience="Amb_Map01_Rainforest_night" scenename="Yulin_ultimate02_night" bp_cfg="250101" gamewave="1009001,1009002,1009003,1009004" task="1009" sp_cfg_ground="250111" exp="78" gold="28" desc="Kill all dinos in under 2:45 minutes">
+    <gamelevel id="1009" override="2,3" BGM="BGM_Timed" BGM_ambience="Amb_Map01_Rainforest_night" scenename="Yulin_ultimate02_night" bp_cfg="250101" gamewave="1009001,1009002,1009003,1009004,1009005" task="1009" sp_cfg_ground="250111" exp="78" gold="28" desc="Kill all dinos in under 2:45 minutes">
         <MonsterNumLimit>
             <limit type="1" maxnumber="24"/>
         </MonsterNumLimit>
         <RewardMaterial material="100010,100021,100035" mincount="5,4,2" maxcount="7,5,3"/>
         <recommend recommendtype="1" recommandid="3" recommandlevel="1"/>
 	</gamelevel>
-	<gamelevel id="1009" override="4" BGM="BGM_Timed" BGM_ambience="Amb_Map01_Rainforest_night" scenename="Yulin_ultimate02_night" bp_cfg="250101" gamewave="1009001,1009002,1009003,1009004" task="1009" sp_cfg_ground="250111" exp="78" gold="28" desc="Kill all dinos in under 2:30 minutes">
+	<gamelevel id="1009" override="4" BGM="BGM_Timed" BGM_ambience="Amb_Map01_Rainforest_night" scenename="Yulin_ultimate02_night" bp_cfg="250101" gamewave="1009001,1009002,1009003,1009004,1009005" task="1009" sp_cfg_ground="250111" exp="78" gold="28" desc="Kill all dinos in under 2:30 minutes">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="32"/>
 		</MonsterNumLimit>
@@ -147,12 +147,12 @@
 		<RewardMaterial material="100003" mincount="1" maxcount="1"/>
 		<recommend recommendtype="1" recommandid="1" recommandlevel="3"/>
 	</gamelevel>
-	<gamelevel id="2006" iconoverride="3" cutscene_ambience="Amb_Volcano_Show" BGM="BGM_Map03" BGM_ambience="Amb_Map05_Underground" scenename="SceneLava" bp_cfg="30102" gamewave="2006001,2006002,2006003" task="2006" sp_cfg_ground="30112" tpend_cfg="30401" cutscene="yanjiang_cave_open" exp="124" gold="30" desc="Fend off 3 Waves of Dinosaurs">
+	<gamelevel id="2006" iconoverride="3" cutscene_ambience="Amb_Volcano_Show" BGM="BGM_Map03" BGM_ambience="Amb_Map05_Underground" scenename="SceneLava" bp_cfg="30102" gamewave="2006001,2006002,2006003" task="2006" sp_cfg_ground="30112" tpend_cfg="30401" cutscene="yanjiang_cave_open" exp="124" gold="30" desc="Fend off 3 Waves of Dinosaurs&#xA;Shotgun weapons only" limitweapon="3">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="28"/>
 		</MonsterNumLimit>
 		<RewardMaterial material="100005,100023" mincount="4,4" maxcount="6,5"/>
-		<recommend recommendtype="1" recommandid="20" recommandlevel="2"/>
+		<recommend recommendtype="1" recommandid="3" recommandlevel="2" islimit="true"/>
 	</gamelevel>
 	<gamelevel id="2007" iconoverride="3" BGM="BGM_Map03" BGM_ambience="Amb_Map05_Underground" scenename="SceneLava" bp_cfg="30101" gamewave="2007001,2007002,2007003" task="2007" sp_cfg_ground="30111" exp="96" gold="30" desc="Survive a Horde of Dinosaurs for 2:00 minutes"  hp_cfg_def="40501">
 		<MonsterNumLimit>
@@ -1402,7 +1402,7 @@
 		<RewardMaterial material="100021" mincount="6" maxcount="7"/>
 		<recommend recommendtype="2" recommandid="1" recommandlevel="1"/>
 	</gamelevel>
-	<gamelevel id="102" iconoverride="1" BGM="BGM_Wavedefense" BGM_ambience="Amb_Map01_Rainforest" scenename="Yulin_shouwei02" bp_cfg="100101" gamewave="1011,1012,1013,1014" task="102" tpend_cfg="100401" sp_cfg_ground="100111" exp="420" gold="80" desc="Fend off 4 waves of Dinosaurs&#xA;This level uses a PRESET Loadout." name="2.Assault of the Dinosaurs" issidelevel="true" forcetype="1,1,1,3" forceitem="6,16,11,701" forcelevel="1,5,1,2">
+	<gamelevel id="102" iconoverride="1" BGM="BGM_Wavedefense" BGM_ambience="Amb_Map01_Rainforest" scenename="Yulin_shouwei02" bp_cfg="100101" gamewave="1011,1012,1013,1014" task="102" tpend_cfg="100401" sp_cfg_ground="100111" exp="420" gold="80" desc="Fend off 4 waves of Dinosaurs&#xA;This level uses a PRESET Loadout." name="2.Assault of the Dinosaurs" issidelevel="true" hasroadsign="true" forcetype="1,1,1,3" forceitem="6,16,11,701" forcelevel="1,5,1,2">
 		<MonsterNumLimit>
 			<limit type="1" maxnumber="100"/>
 		</MonsterNumLimit>

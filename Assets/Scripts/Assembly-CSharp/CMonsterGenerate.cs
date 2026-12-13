@@ -69,6 +69,10 @@ public class CMonsterGenerate
 			{
 				m_State = GenerateState.Process;
 				m_fTimeCount = m_curWaveInfo.m_fInterval;
+				if (m_GameScene != null)
+				{
+					m_GameScene.CloseRoadSignSpawnsForWave(nWaveID);
+				}
 			}
 		}
 	}
@@ -81,34 +85,40 @@ public class CMonsterGenerate
 		}
 		switch (m_State)
 		{
-		case GenerateState.Delay:
-		{
-			m_fTimeCount += deltaTime;
-			if (m_fTimeCount < m_curWaveInfo.m_fDelayTime)
+			case GenerateState.Delay:
 			{
-				return;
-			}
-			m_State = GenerateState.Process;
-			m_fTimeCount = m_curWaveInfo.m_fInterval;
-			CTaskInfo taskInfo = m_GameData.GetTaskInfo(m_GameScene.m_nCurTaskID);
-			if (taskInfo != null && taskInfo.nType == 3)
-			{
-				iGameUIBase gameUI = m_GameScene.GetGameUI();
-				if (gameUI != null)
+				m_fTimeCount += deltaTime;
+				if (m_fTimeCount < m_curWaveInfo.m_fDelayTime)
 				{
-					gameUI.ShowTip("PROTECT THOSE EGGS AT ALL COSTS!");
+					return;
 				}
+				m_State = GenerateState.Process;
+				m_fTimeCount = m_curWaveInfo.m_fInterval;
+				if (m_GameScene != null)
+				{
+					m_GameScene.CloseRoadSignSpawnsForWave(m_curWaveInfo.nID);
+				}
+				CTaskInfo taskInfo = m_GameData.GetTaskInfo(m_GameScene.m_nCurTaskID);
+				if (taskInfo != null && taskInfo.nType == 3)
+				{
+					iGameUIBase gameUI = m_GameScene.GetGameUI();
+					if (gameUI != null)
+					{
+						bool hasRoadSign = m_GameScene.CurGameLevelInfo != null
+						&& m_GameScene.CurGameLevelInfo.bHasRoadSign;
+						gameUI.ShowTip(hasRoadSign ? "G O !" : "PROTECT THOSE EGGS AT ALL COSTS!");
+					}
+				}
+				break;
 			}
-			break;
-		}
-		case GenerateState.Process:
-			m_fTimeCount += deltaTime;
-			if (m_fTimeCount < m_curWaveInfo.m_fInterval)
-			{
-				return;
-			}
-			m_fTimeCount = 0f;
-			break;
+			case GenerateState.Process:
+				m_fTimeCount += deltaTime;
+				if (m_fTimeCount < m_curWaveInfo.m_fInterval)
+				{
+					return;
+				}
+				m_fTimeCount = 0f;
+				break;
 		}
 		for (int num = m_curWaveInfo.m_nNumAtOnce; num > 0; num--)
 		{

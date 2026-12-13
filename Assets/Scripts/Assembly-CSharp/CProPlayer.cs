@@ -175,7 +175,7 @@ public class CProPlayer : CProBase
 				{
 					continue;
 				}
-				for (int i = 0; i < 3; i++)
+				for (int i = 0; i < 10; i++)
 				{
 					int num = skillInfo.arrFunc[i];
 					int num2 = skillInfo.arrValueX[i];
@@ -192,7 +192,7 @@ public class CProPlayer : CProBase
 				}
 			}
 		}
-		for (int j = 0; j < 3; j++)
+		for (int j = 0; j <10; j++)
 		{
 			int nID = 0;
 			int nLevel = 0;
@@ -245,11 +245,11 @@ public class CProPlayer : CProBase
 			m_FuncInfo.Clear();
 			if (buffBySlot.m_nFromSkill > 0 && GetSkillPro(buffBySlot.m_nFromSkill) != null)
 			{
-				int[] arrFunc = new int[3];
-				int[] arrValuex = new int[3];
-				int[] arrValuey = new int[3];
+				int[] arrFunc = new int[10];
+				int[] arrValuex = new int[10];
+				int[] arrValuey = new int[10];
 				CaculateBuffFuncBySkillPro(buffBySlot.m_nFromSkill, buffInfo, ref arrFunc, ref arrValuex, ref arrValuey);
-				for (int j = 0; j < 3; j++)
+				for (int j = 0; j < 10; j++)
 				{
 					m_FuncInfo.m_ltFunc.Add(arrFunc[j]);
 					m_FuncInfo.m_ltValueX.Add(arrValuex[j]);
@@ -258,7 +258,7 @@ public class CProPlayer : CProBase
 			}
 			else
 			{
-				for (int k = 0; k < 3; k++)
+				for (int k = 0; k < 10; k++)
 				{
 					m_FuncInfo.m_ltFunc.Add(buffInfo.arrFunc[k]);
 					m_FuncInfo.m_ltValueX.Add(buffInfo.arrValueX[k]);
@@ -347,7 +347,7 @@ public class CProPlayer : CProBase
 					continue;
 				}
 				CFuncInfo cFuncInfo = new CFuncInfo();
-				for (int i = 0; i < 3; i++)
+				for (int i = 0; i < 10; i++)
 				{
 					if (cAvatarInfoLevel.arrFunc[i] != 0)
 					{
@@ -514,7 +514,7 @@ public class CProPlayer : CProBase
 		{
 			return;
 		}
-		for (int i = 0; i < 3; i++)
+		for (int i = 0; i < 10; i++)
 		{
 			arrFunc[i] = buffinfo.arrFunc[i];
 			arrValuex[i] = buffinfo.arrValueX[i];

@@ -40,6 +40,8 @@ public class iGameLevelCenter : iBaseCenter
 					gameLevelInfo.sSceneName = value;
 				if (MyUtils.GetAttribute(childNode, "isskyscene", ref value))
 					gameLevelInfo.bIsSkyScene = bool.Parse(value);
+				if (MyUtils.GetAttribute(childNode, "hasroadsign", ref value))
+					gameLevelInfo.bHasRoadSign = bool.Parse(value);
 				if (MyUtils.GetAttribute(childNode, "name", ref value))
 					gameLevelInfo.sLevelName = value;
 				else
