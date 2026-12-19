@@ -2538,8 +2538,7 @@
 					dataCenter5.AddGold(wParam3);
 					dataCenter5.Save();
 					iServerSaveData.GetInstance().UploadImmidately();
-					global::EventCenter.EventCenter.Instance.Publish(this,
-						new TUIEvent.BackEvent_SceneStash(m_event.GetEventName(), true));
+					global::EventCenter.EventCenter.Instance.Publish(this, new TUIEvent.BackEvent_SceneStash(m_event.GetEventName(), true));
 				}
 			}
 		}

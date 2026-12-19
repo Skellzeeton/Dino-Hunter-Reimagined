@@ -12,6 +12,9 @@ public class NPC_Village : MonoBehaviour
 
 	public GameObject spark_prefab;
 
+	[SerializeField]
+	private GameObject ChristmasHat;
+
 	private bool is_playing;
 
 	private float ani_time;
@@ -23,6 +26,10 @@ public class NPC_Village : MonoBehaviour
 		if (base.GetComponent<Animation>() != null)
 		{
 			base.GetComponent<Animation>().wrapMode = WrapMode.Loop;
+		}
+		if (ChristmasHat != null)
+		{
+			ChristmasHat.SetActive(iDataCenter.IsDecember());
 		}
 	}
 

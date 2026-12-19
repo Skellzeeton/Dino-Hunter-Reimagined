@@ -267,9 +267,7 @@ public class PopupWeapon : MonoBehaviour
 			}
 			if (role_control != null)
 				role_control.RefreshHeadEquip(overrideHeadId);
-			global::EventCenter.EventCenter.Instance.Publish(this,
-					new TUIEvent.SendEvent_SceneForge(TUIEvent.SceneForgeEventType.TUIEvent_WeaponChoose,
-							weaponAttributeInfo.m_nID, (int)weaponAttributeInfo.m_WeaponType));
+			global::EventCenter.EventCenter.Instance.Publish(this, new TUIEvent.SendEvent_SceneForge(TUIEvent.SceneForgeEventType.TUIEvent_WeaponChoose, weaponAttributeInfo.m_nID, (int)weaponAttributeInfo.m_WeaponType));
 		}
 		else
 		{
@@ -339,7 +337,7 @@ public class PopupWeapon : MonoBehaviour
 			{
 				damage_max = tUIWeaponLevelInfo3.m_nDamage;
 			}
-			label_info_weapon.SetWeaponInfo(tUIWeaponLevelInfo.m_nDamage, tUIWeaponLevelInfo.m_fShootRate, tUIWeaponLevelInfo.m_fBlastRadius, tUIWeaponLevelInfo.m_nKnockBack, tUIWeaponLevelInfo.m_nCapcity,  damage_max, tUIWeaponLevelInfo.m_fCritChance, tUIWeaponLevelInfo.m_fCritDamage, weaponattributeinfo.m_bUnlock, weaponattributeinfo.m_sUnlockStr);
+			label_info_weapon.SetWeaponInfo(tUIWeaponLevelInfo.m_nDamage, tUIWeaponLevelInfo.m_fShootRate, tUIWeaponLevelInfo.m_fBlastRadius, tUIWeaponLevelInfo.m_nKnockBack, tUIWeaponLevelInfo.m_nCapcity,  damage_max, tUIWeaponLevelInfo.m_fCritChance, tUIWeaponLevelInfo.m_fCritDamage, weaponattributeinfo.m_bUnlock, weaponattributeinfo.m_sUnlockStr, weaponattributeinfo.m_WeaponType == WeaponType.LiquidFireGun);
 		}
 		if (!weaponattributeinfo.m_bUnlock)
 		{

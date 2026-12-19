@@ -24,9 +24,7 @@ public class LabelInfo_Weapon : MonoBehaviour
 	public TUILabel label_crit_damage;
 	public TUILabel label_crit_damage_value;
 
-	public void SetWeaponInfo(float m_damage, float m_fire_rate, int m_blast_radius, int m_knockback, int m_ammo,
-			float m_damage_max, float m_crit_chance, float m_crit_damage,
-			bool m_unlock, string m_unlock_text)
+	public void SetWeaponInfo(float m_damage, float m_fire_rate, int m_blast_radius, int m_knockback, int m_ammo, float m_damage_max, float m_crit_chance, float m_crit_damage, bool m_unlock, string m_unlock_text, bool m_is_flamethrower = false)
 	{
 		SetNull();
 		if (!m_unlock)
@@ -48,7 +46,7 @@ public class LabelInfo_Weapon : MonoBehaviour
 			label_ammo_value.gameObject.SetActiveRecursive(true);
 			label_max_value.gameObject.SetActiveRecursive(true);
 			label_damage_value.Text = (m_damage == 0f) ? "--" : m_damage.ToString("0.##");
-			label_max_value.Text = (m_damage_max == 0f) ? "--" : "(Max " + m_damage_max.ToString("0.##") + ")";
+			label_max_value.Text = CalculateDPSDisplay(m_damage, m_fire_rate, m_crit_chance, m_crit_damage, m_is_flamethrower);
 			label_fire_rate_value.Text = (m_fire_rate == 0f) ? "--" : m_fire_rate.ToString();
 			label_blast_radius_value.Text = (m_blast_radius == 0) ? "--" : m_blast_radius.ToString();
 			label_knockback_value.Text = (m_knockback == 0) ? "--" : m_knockback.ToString();
@@ -65,9 +63,7 @@ public class LabelInfo_Weapon : MonoBehaviour
 		}
 	}
 
-	public void SetWeaponInfo(float m_fire_rate, int m_blast_radius, int m_knockback, int m_ammo,
-			float m_damage_max, float m_crit_chance, float m_crit_damage,
-			bool m_unlock, string m_unlock_text)
+	public void SetWeaponInfo(float m_fire_rate, int m_blast_radius, int m_knockback, int m_ammo, float m_damage_max, float m_crit_chance, float m_crit_damage, bool m_unlock, string m_unlock_text)
 	{
 		SetNull();
 		if (!m_unlock)
@@ -86,7 +82,7 @@ public class LabelInfo_Weapon : MonoBehaviour
 			label_ammo.gameObject.SetActiveRecursive(true);
 			label_ammo_value.gameObject.SetActiveRecursive(true);
 			label_max_value.gameObject.SetActiveRecursive(true);
-			label_max_value.Text = (m_damage_max == 0f) ? "--" : "(Max " + m_damage_max.ToString("0.##") + ")";
+			label_max_value.Text = "--";
 			label_fire_rate_value.Text = (m_fire_rate == 0f) ? "--" : m_fire_rate.ToString();
 			label_blast_radius_value.Text = (m_blast_radius == 0) ? "--" : m_blast_radius.ToString();
 			label_knockback_value.Text = (m_knockback == 0) ? "--" : m_knockback.ToString();
@@ -101,6 +97,33 @@ public class LabelInfo_Weapon : MonoBehaviour
 			else
 				label_crit_damage_value.Text = "--";
 		}
+	}
+
+	private string CalculateDPSDisplay(float damage, float fireRate, float critChance, float critDamage, bool isFlamethrower)
+	{
+		if (damage <= 0f || fireRate <= 0f)
+		{
+			return "--";
+		}
+		if (critChance < 0f)
+		{
+			critChance = 0f;
+		}
+		if (critDamage < 0f)
+		{
+			critDamage = 0f;
+		}
+		float critChanceDec = critChance / 100f;
+		float critMultiplier = 2f + (critDamage / 100f);
+		float avgMultiplier = (1f - critChanceDec) + (critChanceDec * critMultiplier);
+		float shotsPerSecond = 1f / fireRate;
+		float dps = damage * avgMultiplier * shotsPerSecond;
+		if (isFlamethrower)
+		{
+			dps *= 1.06f;
+		}
+		string prefix = (critChance >= 1f) ? "Average DPS: " : "DPS: ";
+		return prefix + dps.ToString("0.##");
 	}
 
 	public void SetArmorAccessoryInfo(string m_introduce, int m_def, int m_def_max, bool m_unlock, string m_unlock_text = "")
@@ -197,7 +220,6 @@ public class LabelInfo_Weapon : MonoBehaviour
 			label_ammo, label_ammo_value,
 			label_introduce, label_max_value,
 			label_unlock_text, label_def, label_def_value,
-			// NEW
 			label_crit_chance, label_crit_chance_value,
 			label_crit_damage, label_crit_damage_value
 		};
