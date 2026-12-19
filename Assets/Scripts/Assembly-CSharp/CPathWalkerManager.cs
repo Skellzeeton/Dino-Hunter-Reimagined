@@ -14,10 +14,6 @@ public class CPathWalkerManager
 		m_closedIDs = new HashSet<int>();
 	}
 
-	public void Initialize(int nCount)
-	{
-	}
-
 	public void Go(int nID, List<Vector3> ltPath, float fWaveDelayTime = -1f)
 	{
 		if (ltPath.Count < 1) return;

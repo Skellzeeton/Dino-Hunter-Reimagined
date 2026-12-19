@@ -330,7 +330,6 @@ public class CCharPlayer : CCharBase
 	private bool CanWearChristmasHat()
 	{
 		int effectiveId = base.ID;
-
 		iDataCenter dc = iGameApp.GetInstance().m_GameData.GetDataCenter();
 		if (dc != null)
 		{

@@ -1882,8 +1882,7 @@ public class iGameSceneBase
 								CEventManager eventManager = m_MGManager.GetEventManager();
 								if (eventManager != null)
 								{
-									eventManager.Trigger(
-										new EventCondition_StealEgg_Home(carryItem, GetStealItem(carryItem)));
+									eventManager.Trigger(new EventCondition_StealEgg_Home(carryItem, GetStealItem(carryItem)));
 								}
 							}
 							break;

@@ -269,7 +269,6 @@ public class iGameUIBase : MonoBehaviour
 			{
 				gameObject.transform.parent = m_UIManager.mParent;
 				component.SetLabel("EXP:" + nExp);
-				component.SetColor(new Color(0f, 0.15f, 0.9f));
 				component.Go(v2Pos, gyUILabelDmg.kMode.Mode5);
 			}
 		}

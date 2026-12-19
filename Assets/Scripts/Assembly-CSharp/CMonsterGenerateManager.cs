@@ -165,25 +165,19 @@ public class CMonsterGenerateManager
         CMonsterGenerate cMonsterGenerate = new CMonsterGenerate();
         cMonsterGenerate.Initialize(nWaveID);
         m_ltMonsterGenerate.Add(cMonsterGenerate);
-
         if (m_GameScene == null)
             return;
-        
-
         m_GameScene.StartWaveCG(nWaveID);
-
         if (m_GameScene.m_TaskManager == null)
             return;
-
         m_GameScene.m_TaskManager.OnWaveBegin();
-
         CTaskDefence cTaskDefence = m_GameScene.m_TaskManager.GetTask() as CTaskDefence;
         if (cTaskDefence != null)
         {
             iGameUIBase gameUI = m_GameScene.GetGameUI();
             if (gameUI != null)
             {
-                gameUI.ShowTip("YOU'RE ON WAVE " + cTaskDefence.m_nCurWave);
+                gameUI.ShowTip("WAVE " + cTaskDefence.m_nCurWave);
             }
         }
     }
