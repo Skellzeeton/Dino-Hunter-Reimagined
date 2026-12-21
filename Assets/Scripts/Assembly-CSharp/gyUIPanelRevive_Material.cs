@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class gyUIPanelRevive_Material : MonoBehaviour
 {
-	public GameObject mTitleText;
+	/*public GameObject mTitleText;
 
 	public GameObject mStatisticsBackground;
 
@@ -107,5 +107,5 @@ public class gyUIPanelRevive_Material : MonoBehaviour
 			mLifeBar.InitValue(1f);
 			mReviveButton.SetActiveRecursive(true);
 		}
-	}
+	}*/
 }

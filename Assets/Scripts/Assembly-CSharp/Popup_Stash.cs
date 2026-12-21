@@ -107,7 +107,7 @@ public class Popup_Stash : MonoBehaviour
 		TUIPriceInfo buyPrice = new TUIPriceInfo(
 				itemInfo.nPurchasePrice,
 				itemInfo.isCrystalPurchase ? UnitType.Crystal : UnitType.Gold);
-		int maxBuyable = CalcMaxBuyable(buyPrice, dataCenter);
+		int maxBuyable = CalcMaxBuyable(buyPrice, dataCenter, info.id);
 		if (maxBuyable < 1) return;
 		go_buy.SetParam(maxBuyable, buyPrice);
 		go_buy.transform.localPosition = new Vector3(0f, 0f, go_buy.transform.localPosition.z);
@@ -441,7 +441,10 @@ public class Popup_Stash : MonoBehaviour
 				iDataCenter dataCenter = gameData != null ? gameData.GetDataCenter() : null;
 				if (dataCenter != null && dataCenter.IsMaterialUnlockedForPurchase(info.id))
 				{
-					btn_buy_mat.SetStateNormal();
+					if (dataCenter.GetMaterialRoom(info.id) <= 0)
+						btn_buy_mat.SetStateDisable();
+					else
+						btn_buy_mat.SetStateNormal();
 				}
 				else
 				{
@@ -521,6 +524,7 @@ public class Popup_Stash : MonoBehaviour
 		int nowCapacity = stash_info.GetNowCapacity();
 		int max_capacity = stash_info.GetStashLevelInfo().max_capacity;
 		SetCapacityInfo(nowCapacity, max_capacity);
+		RefreshBuyBtnState();
 	}
 
 	public void SetSellBtnEnableEx(bool m_bool)
@@ -555,9 +559,9 @@ public class Popup_Stash : MonoBehaviour
 		}
 	}
 
-	private int CalcMaxBuyable(TUIPriceInfo buyPrice, iDataCenter dataCenter)
+	private int CalcMaxBuyable(TUIPriceInfo buyPrice, iDataCenter dataCenter, int materialID)
 	{
-		int room = dataCenter.CheckStashVolume(999999);
+		int room = dataCenter.GetBuyRoom(materialID);
 		if (room < 1) return 0;
 		int price = buyPrice.price;
 		if (price <= 0) price = 1;

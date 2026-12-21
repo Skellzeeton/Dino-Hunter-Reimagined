@@ -8,6 +8,8 @@ public class gyUIItem : MonoBehaviour
 
 	public UILabel mCount;
 
+	public GameObject mAutoSellFlag;
+
 	private void Awake()
 	{
 		mIcon.transform.localPosition -= new Vector3(0f, 0f, 0.1f);
@@ -35,6 +37,11 @@ public class gyUIItem : MonoBehaviour
 		{
 			mCount.text = nCount.ToString();
 		}
+	}
+
+	public void SetAutoSell(bool bShow)
+	{
+		if (mAutoSellFlag != null) mAutoSellFlag.SetActiveRecursive(bShow);
 	}
 
 	public float GetBGHeight()

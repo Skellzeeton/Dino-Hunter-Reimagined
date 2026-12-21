@@ -124,8 +124,17 @@ public class Btn_Select_Stash : MonoBehaviour
 		}
 	}
 
+	private int GetMaxCount()
+	{
+		if (goods_info == null) return -1;
+		iGameData gd = iGameApp.GetInstance().m_GameData;
+		iDataCenter dc = gd != null ? gd.GetDataCenter() : null;
+		return dc != null ? dc.GetMaterialMax(goods_info.id) : -1;
+	}
+
 	public void SetGoodsCount(int m_count)
 	{
+		int max = GetMaxCount();
 		if (m_count == 0)
 		{
 			label_count.Text = string.Empty;
@@ -137,7 +146,7 @@ public class Btn_Select_Stash : MonoBehaviour
 		}
 		else
 		{
-			label_count.Text = m_count.ToString();
+			label_count.Text = max > 0 ? m_count + "/" + max : m_count.ToString();
 			img_mask.gameObject.SetActiveRecursive(false);
 			img_texture.color = new Color(1f, 1f, 1f, 1f);
 			img_quality.gameObject.SetActiveRecursive(true);

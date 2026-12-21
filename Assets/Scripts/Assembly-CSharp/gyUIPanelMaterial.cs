@@ -126,9 +126,13 @@ public class gyUIPanelMaterial : gyUICellPanel
 	public void SetCount(int nIndex, int nCount)
 	{
 		if (nIndex >= 0 && nIndex < arrItem.Length)
-		{
 			arrItem[nIndex].SetCount(nCount);
-		}
+	}
+
+	public void SetAutoSell(int nIndex, bool bShow)
+	{
+		if (nIndex >= 0 && nIndex < arrItem.Length)
+			arrItem[nIndex].SetAutoSell(bShow);
 	}
 
 	public void SetIconAnimate(int nIndex, int nCount)

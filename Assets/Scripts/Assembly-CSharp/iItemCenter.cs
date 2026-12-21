@@ -5,14 +5,23 @@ public class iItemCenter : iBaseCenter
 {
 	protected Dictionary<int, CItemInfo> m_dictItemInfo;
 
+	protected Dictionary<int, int> m_dictMaxCount;
+
 	public iItemCenter()
 	{
 		m_dictItemInfo = new Dictionary<int, CItemInfo>();
+		m_dictMaxCount = new Dictionary<int, int>();
 	}
 
 	public Dictionary<int, CItemInfo> GetData()
 	{
 		return m_dictItemInfo;
+	}
+
+	public int GetMaxCount(int nID)
+	{
+		int v;
+		return m_dictMaxCount.TryGetValue(nID, out v) ? v : -1;
 	}
 
 	public CItemInfo Get(int nID)
@@ -37,6 +46,7 @@ public class iItemCenter : iBaseCenter
 	protected override void LoadData(string content)
 	{
 		m_dictItemInfo.Clear();
+		m_dictMaxCount.Clear();
 		XmlDocument xmlDocument = new XmlDocument();
 		xmlDocument.LoadXml(content);
 		string value = string.Empty;
@@ -80,6 +90,10 @@ public class iItemCenter : iBaseCenter
 			{
 				cItemInfoLevel.nRare = int.Parse(value);
 			}
+			if (MyUtils.GetAttribute(childNode, "maxcount", ref value))
+			{
+				m_dictMaxCount[num] = int.Parse(value);
+			}
 			if (MyUtils.GetAttribute(childNode, "model", ref value))
 			{
 				cItemInfoLevel.nModel = int.Parse(value);
@@ -91,14 +105,6 @@ public class iItemCenter : iBaseCenter
 			else
 			{
 				cItemInfoLevel.sName = "Item " + cItemInfoLevel.nID;
-			}
-			if (MyUtils.GetAttribute(childNode, "desc", ref value))
-			{
-				cItemInfoLevel.sDesc = value;
-			}
-			else
-			{
-				cItemInfoLevel.sDesc = "This is desc of Item " + cItemInfoLevel.nID;
 			}
 			if (MyUtils.GetAttribute(childNode, "icon", ref value))
 			{
@@ -155,18 +161,6 @@ public class iItemCenter : iBaseCenter
 				{
 					cItemInfoLevel.ltMaterials.Add(int.Parse(array[l]));
 				}
-			}
-			if (MyUtils.GetAttribute(childNode, "materialscount", ref value))
-			{
-				string[] array = value.Split(',');
-				for (int m = 0; m < array.Length; m++)
-				{
-					cItemInfoLevel.ltMaterialsCount.Add(int.Parse(array[m]));
-				}
-			}
-			if (MyUtils.GetAttribute(childNode, "levelupdesc", ref value))
-			{
-				cItemInfoLevel.sLevelUpDesc = value;
 			}
 		}
 	}

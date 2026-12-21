@@ -1810,6 +1810,7 @@ public class iDataCenter
 				}
 			}
 		}
+		EnforceMaterialLimits();
 	}
 
 	public void Save()
@@ -2079,22 +2080,90 @@ public class iDataCenter
 		return m_dictMaterials[nItemID];
 	}
 
-	public void AddMaterialNum(int nItemID, int nCount)
+	public int GetMaterialMax(int nItemID)
 	{
-		if (nItemID != -1)
+		iGameData gd = iGameApp.GetInstance().m_GameData;
+		if (gd == null) return -1;
+		iItemCenter ic = gd.GetItemCenter();
+		return ic != null ? ic.GetMaxCount(nItemID) : -1;
+	}
+
+	public int GetMaterialRoom(int nItemID)
+	{
+		int max = GetMaterialMax(nItemID);
+		if (max <= 0) return int.MaxValue;
+		int cur = GetMaterialNum(nItemID);
+		if (cur < 0) cur = 0;
+		return Math.Max(0, max - cur);
+	}
+
+	private int AutoSellMaterial(int nItemID, int nCount, out bool isCrystal)
+	{
+		isCrystal = false;
+		iGameData gd = iGameApp.GetInstance().m_GameData;
+		if (gd == null || nCount <= 0) return 0;
+		CItemInfoLevel info = gd.GetItemInfo(nItemID, 1);
+		if (info == null) return 0;
+		isCrystal = info.isCrystalSell;
+		long total = (long)info.nSellPrice * nCount;
+		int value = (int)Math.Min(total, int.MaxValue);
+		if (isCrystal) AddCrystal(value); else AddGold(value);
+		return value;
+	}
+
+	public int AddMaterialNum(int nItemID, int nCount)
+	{
+		if (nItemID == -1) return 0;
+		int sold = 0;
+		if (nCount > 0)
 		{
-			if (!m_dictMaterials.ContainsKey(nItemID))
+			int room = GetMaterialRoom(nItemID);
+			if (nCount > room)
 			{
-				m_dictMaterials.Add(nItemID, nCount);
-				return;
+				sold = nCount - room;
+				nCount = room;
+				bool c;
+				AutoSellMaterial(nItemID, sold, out c);
 			}
-			Dictionary<int, int> dictMaterials;
-			Dictionary<int, int> dictionary = (dictMaterials = m_dictMaterials);
-			int key;
-			int key2 = (key = nItemID);
-			key = dictMaterials[key];
-			dictionary[key2] = key + nCount;
 		}
+		if (!m_dictMaterials.ContainsKey(nItemID))
+			m_dictMaterials.Add(nItemID, nCount);
+		else
+			m_dictMaterials[nItemID] += nCount;
+		return sold;
+	}
+
+	public int GetBuyRoom(int nItemID)
+	{
+		int free = Math.Max(0, StashCountMax - StashCount);
+		return Math.Min(free, GetMaterialRoom(nItemID));
+	}
+
+	public void EnforceMaterialLimits()
+	{
+		List<int> ids = new List<int>(m_dictMaterials.Keys);
+		int gold = 0, crystal = 0;
+		foreach (int id in ids)
+		{
+			int max = GetMaterialMax(id);
+			if (max <= 0) continue;
+			int cur = m_dictMaterials[id];
+			if (cur <= max) continue;
+			m_dictMaterials[id] = max;
+			bool isCrystal;
+			int value = AutoSellMaterial(id, cur - max, out isCrystal);
+			if (isCrystal) crystal += value; else gold += value;
+		}
+	}
+
+	public int CheckStashVolume(int nItemID, int nCount)
+	{
+		int room = GetMaterialRoom(nItemID);
+		int sellPart = Math.Max(0, nCount - room);
+		int keep = nCount - sellPart;
+		int free = Math.Max(0, StashCountMax - StashCount);
+		if (keep > free) keep = free;
+		return keep + sellPart;
 	}
 
 	public void DelMaterial(int nItemID)
@@ -2697,12 +2766,13 @@ public class iDataCenter
 		{
 			return;
 		}
-		if (m_nDailyRewardCount == 0)
+		if (m_nDailyRewardCount < 1 || m_nDailyRewardCount > 7)
 		{
 			m_nDailyRewardCount = 1;
 			m_nDailyRewardHasGot = 0;
+			return;
 		}
-		else if (nPassDays == 1)
+		if (m_nDailyRewardHasGot == m_nDailyRewardCount)
 		{
 			m_nDailyRewardCount++;
 			if (m_nDailyRewardCount > 7)
@@ -2710,11 +2780,6 @@ public class iDataCenter
 				m_nDailyRewardCount = 1;
 				m_nDailyRewardHasGot = 0;
 			}
-		}
-		else if (nPassDays > 1)
-		{
-			m_nDailyRewardCount = 1;
-			m_nDailyRewardHasGot = 0;
 		}
 	}
 

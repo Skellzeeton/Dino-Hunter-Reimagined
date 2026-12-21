@@ -2401,7 +2401,7 @@
 				if (dataCenter == null) return;
 				int materialID = m_event.GetWParam();
 				int buyCount = m_event.GetRparam();
-				if (buyCount <= 0)
+				if (buyCount > dataCenter.GetMaterialRoom(materialID))
 				{
 					global::EventCenter.EventCenter.Instance.Publish(this, new TUIEvent.BackEvent_SceneStash(m_event.GetEventName(), false));
 					return;

@@ -306,6 +306,17 @@ public class iGameUIBase : MonoBehaviour
 		}
 	}
 
+	protected void RefreshMaterialCount(int nIndex)
+	{
+		if (m_UIManager == null || m_UIManager.mPanelMaterial == null) return;
+		CMaterialInfo m = m_GameState.GetGainMaterial(nIndex);
+		if (m == null || m.nItemID == -1) return;
+		iDataCenter dc = m_GameData.GetDataCenter();
+		bool willAutoSell = dc != null && dc.GetMaterialMax(m.nItemID) > 0 && dc.GetMaterialRoom(m.nItemID) <= 0;
+		m_UIManager.mPanelMaterial.SetCount(nIndex, m.nItemCount);
+		m_UIManager.mPanelMaterial.SetAutoSell(nIndex, willAutoSell);
+	}
+
 	public void AddMaterialUI(Vector3 v3Pos, string sIcon, int nCount)
 	{
 		GameObject gameObject = m_NGUIMaterialTip.Get();
@@ -582,7 +593,7 @@ public class iGameUIBase : MonoBehaviour
 				continue;
 			}
 			m_UIManager.mPanelMaterial.ShowItem(i, true);
-			m_UIManager.mPanelMaterial.SetCount(i, gainMaterial.nItemCount);
+			RefreshMaterialCount(i);
 			CItemInfoLevel itemInfo = m_GameData.GetItemInfo(gainMaterial.nItemID, 1);
 			if (itemInfo != null)
 			{
@@ -1825,7 +1836,7 @@ public class iGameUIBase : MonoBehaviour
 		{
 			return;
 		}
-		int num = dataCenter.CheckStashVolume(1);
+		int num = dataCenter.CheckStashVolume(gainMaterial.nItemID, 1);
 		if (num < 1)
 		{
 			CStashCapacity stashCapacity = gameData.GetStashCapacity(dataCenter.StashLevel);
@@ -1837,10 +1848,11 @@ public class iGameUIBase : MonoBehaviour
 			return;
 		}
 		CUISound.GetInstance().Play("UI_Material_get");
-		dataCenter.AddMaterialNum(gainMaterial.nItemID, num);
+		int sold = dataCenter.AddMaterialNum(gainMaterial.nItemID, num);
+		int kept = num - sold;
 		CAchievementManager.GetInstance().AddAchievement(14, new object[1] { num });
 		gainMaterial.nItemCount -= num;
-		m_UIManager.mPanelMaterial.SetIconAnimate(nIndex, num);
+		m_UIManager.mPanelMaterial.SetIconAnimate(nIndex, kept);
 		if (gainMaterial.nItemCount <= 0)
 		{
 			gainMaterial.nItemID = -1;
@@ -1848,7 +1860,7 @@ public class iGameUIBase : MonoBehaviour
 		}
 		else
 		{
-			m_UIManager.mPanelMaterial.SetCount(nIndex, gainMaterial.nItemCount);
+			RefreshMaterialCount(nIndex);
 		}
 		bool flag = true;
 		int gainMaterialCount = m_GameState.GetGainMaterialCount();
@@ -1900,7 +1912,7 @@ public class iGameUIBase : MonoBehaviour
 			{
 				continue;
 			}
-			num = dataCenter.CheckStashVolume(gainMaterial.nItemCount);
+			num = dataCenter.CheckStashVolume(gainMaterial.nItemID, gainMaterial.nItemCount);
 			if (num < gainMaterial.nItemCount)
 			{
 				CStashCapacity stashCapacity = gameData.GetStashCapacity(dataCenter.StashLevel);
@@ -1911,10 +1923,11 @@ public class iGameUIBase : MonoBehaviour
 				}
 				return;
 			}
-			dataCenter.AddMaterialNum(gainMaterial.nItemID, num);
+			int sold = dataCenter.AddMaterialNum(gainMaterial.nItemID, num);
+			int kept = num - sold;
 			CAchievementManager.GetInstance().AddAchievement(14, new object[1] { num });
 			gainMaterial.nItemCount -= num;
-			m_UIManager.mPanelMaterial.SetIconAnimate(i, num);
+			m_UIManager.mPanelMaterial.SetIconAnimate(i, kept);
 			if (gainMaterial.nItemCount <= 0)
 			{
 				gainMaterial.nItemID = -1;
@@ -1922,7 +1935,7 @@ public class iGameUIBase : MonoBehaviour
 			}
 			else
 			{
-				m_UIManager.mPanelMaterial.SetCount(i, gainMaterial.nItemCount);
+				RefreshMaterialCount(i);
 			}
 		}
 		dataCenter.Save();

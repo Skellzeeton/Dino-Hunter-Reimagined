@@ -341,6 +341,11 @@ public class Scene_Stash : MonoBehaviour
 			var dc = iGameApp.GetInstance().m_GameData != null
 			? iGameApp.GetInstance().m_GameData.GetDataCenter() : null;
 			if (dc == null || !dc.IsMaterialUnlockedForPurchase(gc.GetGoodsInfo().id)) return;
+			if (dc.GetMaterialRoom(gc.GetGoodsInfo().id) <= 0)
+			{
+				CUISound.GetInstance().Play("UI_Error");
+				return;
+			}
 			popup_stash.ShowBuy();
 			AndroidReturnPlugin.instance.SetCurFunc(TUIEvent_CloseBuy);
 		}
