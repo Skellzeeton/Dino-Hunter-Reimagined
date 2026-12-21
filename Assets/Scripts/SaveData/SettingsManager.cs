@@ -36,12 +36,27 @@ public class SettingsManager : MonoBehaviour
         public int lastSaveSlot = 0;
         public bool postProcessingEnabled = true;
         public bool aimAssistEnabled = false;
+        public bool nightmareUnlocked = false;
     }
 
     private SettingsData _data = new SettingsData();
     private bool _dirty;
     private string FilePath => System.IO.Path.Combine(Application.persistentDataPath, "settings.json");
     private string TempPath => FilePath + ".tmp";
+
+    public bool NightmareUnlocked
+    {
+        get => _data.nightmareUnlocked;
+        set
+        {
+            if (_data.nightmareUnlocked != value)
+            {
+                _data.nightmareUnlocked = value;
+                _dirty = true;
+                Save();
+            }
+        }
+    }
 
     public bool MusicOn
     {

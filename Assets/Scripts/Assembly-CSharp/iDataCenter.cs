@@ -772,6 +772,22 @@ public class iDataCenter
 		public int difficulty = -1;
 	}
 
+	public bool UpdateNightmareUnlockFromSlots()
+	{
+		if (SettingsManager.Instance.NightmareUnlocked)
+			return true;
+		var slots = GetSaveSlotsInfo();
+		foreach (var slot in slots)
+		{
+			if (slot.exists && slot.hasPassedLevel2010)
+			{
+				SettingsManager.Instance.NightmareUnlocked = true;
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public List<SaveSlotInfo> GetSaveSlotsInfo()
 	{
 		List<SaveSlotInfo> list = new List<SaveSlotInfo>();
@@ -802,6 +818,18 @@ public class iDataCenter
 					info.crystals = data.crystal;
 					info.mapProgress = data.proccess;
 					info.playTime = data.playtime;
+					info.hasPassedLevel2010 = false;
+					if (data.passedlevel != null)
+					{
+						foreach (var levelData in data.passedlevel)
+						{
+							if (levelData.id == 2010)
+							{
+								info.hasPassedLevel2010 = true;
+								break;
+							}
+						}
+					}
 					int charID = data.character.select;
 					iCharacterCenter charCenter = iGameApp.GetInstance().m_GameData.GetCharacterCenter();
 					CCharacterInfo charInfo = charCenter?.Get(charID);
@@ -846,6 +874,7 @@ public class iDataCenter
 		public int crystals;
 		public int difficulty;
 		public float playTime;
+		public bool hasPassedLevel2010;
 	}
 
 	[Serializable]
